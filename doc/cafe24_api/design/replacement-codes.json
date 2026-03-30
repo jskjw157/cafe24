@@ -1,233 +1,166 @@
 [
-  {
-    "code": "{$image_big}",
-    "description": "상품 대표 이미지 (상세 이미지)",
-    "category": "product_image",
-    "context": [
-      "index.html",
-      "list.html"
-    ],
-    "example": "<img src=\"{$image_big}\" alt=\"{$product_name}\">"
-  },
-  {
-    "code": "{$image_medium}",
-    "description": "상품 중간 이미지 (목록 이미지)",
-    "category": "product_image",
-    "context": [
-      "index.html",
-      "list.html"
-    ],
-    "example": "<img src=\"{$image_medium}\" alt=\"{$product_name}\">"
-  },
-  {
-    "code": "{$image_tiny}",
-    "description": "상품 축소 이미지 (작은 목록 이미지)",
-    "category": "product_image",
-    "context": [
-      "index.html",
-      "list.html"
-    ],
-    "example": "<img src=\"{$image_tiny}\" alt=\"{$product_name}\">"
-  },
-  {
-    "code": "{$image_small}",
-    "description": "상품 작은 이미지 (썸네일)",
-    "category": "product_image",
-    "context": [
-      "index.html",
-      "list.html"
-    ],
-    "example": "<img src=\"{$image_small}\" alt=\"{$product_name}\">"
-  },
-  {
-    "code": "{$big_img}",
-    "description": "상품 대표 이미지 (상세 이미지) - 상세 페이지용",
-    "category": "product_image",
-    "context": [
-      "detail.html"
-    ],
-    "example": "<img src=\"{$big_img}\" alt=\"\">"
-  },
-  {
-    "code": "{$medium_img}",
-    "description": "상품 중간 이미지 - 상세 페이지용",
-    "category": "product_image",
-    "context": [
-      "detail.html"
-    ],
-    "example": "<img src=\"{$medium_img}\" alt=\"\">"
-  },
-  {
-    "code": "{$tiny_img}",
-    "description": "상품 축소 이미지 - 상세 페이지용",
-    "category": "product_image",
-    "context": [
-      "detail.html"
-    ],
-    "example": "<img src=\"{$tiny_img}\" alt=\"\">"
-  },
-  {
-    "code": "{$small_img}",
-    "description": "상품 썸네일 이미지 - 상세 페이지용",
-    "category": "product_image",
-    "context": [
-      "detail.html"
-    ],
-    "example": "<img src=\"{$small_img}\" alt=\"\">"
-  },
-  {
-    "code": "{$product_name}",
-    "description": "상품명",
-    "category": "product",
-    "context": [
-      "detail.html",
-      "list.html",
-      "cart.html"
-    ],
-    "example": "<h1 class=\"product-name\">{$product_name}</h1>"
-  },
-  {
-    "code": "{$product_no}",
-    "description": "상품 번호",
-    "category": "product",
-    "context": [
-      "detail.html"
-    ],
-    "example": "<input type=\"hidden\" name=\"product_no\" value=\"{$product_no}\">"
-  },
-  {
-    "code": "{$product_price}",
-    "description": "상품 판매가",
-    "category": "product",
-    "context": [
-      "detail.html",
-      "list.html"
-    ],
-    "example": "<span class=\"price\">{$product_price}원</span>"
-  },
-  {
-    "code": "{$product_custom}",
-    "description": "상품 시중가",
-    "category": "product",
-    "context": [
-      "detail.html",
-      "list.html"
-    ],
-    "example": "<del class=\"original-price\">{$product_custom}원</del>"
-  },
-  {
-    "code": "{$product_summary}",
-    "description": "상품 간략 설명",
-    "category": "product",
-    "context": [
-      "detail.html"
-    ],
-    "example": "<p class=\"summary\">{$product_summary}</p>"
-  },
-  {
-    "code": "{$prd_detail}",
-    "description": "상품 상세 설명 (HTML)",
-    "category": "product",
-    "context": [
-      "detail.html"
-    ],
-    "example": "<div class=\"detail-content\">{$prd_detail}</div>"
-  },
-  {
-    "code": "{$mall_name}",
-    "description": "쇼핑몰 이름",
-    "category": "layout",
-    "context": [
-      "layout.html",
-      "header.html"
-    ],
-    "example": "<title>{$mall_name}</title>"
-  },
-  {
-    "code": "{$mall_id}",
-    "description": "쇼핑몰 ID",
-    "category": "layout",
-    "context": [
-      "*.html"
-    ],
-    "example": "<meta name=\"mall_id\" content=\"{$mall_id}\">"
-  },
-  {
-    "code": "{$link_product_list}",
-    "description": "카테고리 링크 URL",
-    "category": "layout",
-    "context": [
-      "navigation.html",
-      "menu.html"
-    ],
-    "example": "<a href=\"{$link_product_list}\">{$name_or_img_tag}</a>"
-  },
-  {
-    "code": "{$name_or_img_tag}",
-    "description": "카테고리명 또는 이미지",
-    "category": "layout",
-    "context": [
-      "navigation.html",
-      "menu.html"
-    ],
-    "example": "<a href=\"{$link_product_list}\">{$name_or_img_tag}</a>"
-  },
-  {
-    "code": "{$name}",
-    "description": "회원 이름",
-    "category": "member",
-    "context": [
-      "mypage.html",
-      "order.html"
-    ],
-    "example": "<span class=\"member-name\">{$name}</span>"
-  },
-  {
-    "code": "{$id}",
-    "description": "회원 아이디",
-    "category": "member",
-    "context": [
-      "mypage.html"
-    ],
-    "example": "<span class=\"member-id\">{$id}</span>"
-  },
-  {
-    "code": "{$email}",
-    "description": "회원 이메일",
-    "category": "member",
-    "context": [
-      "mypage.html",
-      "order.html"
-    ],
-    "example": "<input type=\"email\" value=\"{$email}\">"
-  },
-  {
-    "code": "{$order_id}",
-    "description": "주문 번호",
-    "category": "order",
-    "context": [
-      "order_complete.html",
-      "order_detail.html"
-    ],
-    "example": "<span class=\"order-id\">{$order_id}</span>"
-  },
-  {
-    "code": "{$order_date}",
-    "description": "주문 일시",
-    "category": "order",
-    "context": [
-      "order_complete.html"
-    ],
-    "example": "<span class=\"order-date\">{$order_date}</span>"
-  },
-  {
-    "code": "{$total_price}",
-    "description": "주문 총 금액",
-    "category": "order",
-    "context": [
-      "cart.html",
-      "order.html"
-    ],
-    "example": "<span class=\"total\">{$total_price}원</span>"
-  }
+  {"code": "{$image_big}", "description": "상품 대표 이미지 (상세 이미지)", "category": "product_image", "context": ["index.html", "list.html"], "module": "product_listmain", "example": "<img src=\"{$image_big}\" alt=\"{$product_name}\">"},
+  {"code": "{$image_medium}", "description": "상품 중간 이미지 (목록 이미지)", "category": "product_image", "context": ["index.html", "list.html"], "module": "product_listmain", "example": "<img src=\"{$image_medium}\" alt=\"{$product_name}\">"},
+  {"code": "{$image_tiny}", "description": "상품 축소 이미지 (작은 목록 이미지)", "category": "product_image", "context": ["index.html", "list.html"], "module": "product_listmain", "example": "<img src=\"{$image_tiny}\" alt=\"{$product_name}\">"},
+  {"code": "{$image_small}", "description": "상품 작은 이미지 (썸네일)", "category": "product_image", "context": ["index.html", "list.html"], "module": "product_listmain", "example": "<img src=\"{$image_small}\" alt=\"{$product_name}\">"},
+  {"code": "{$big_img}", "description": "상품 대표 이미지 - 상세 페이지용", "category": "product_image", "context": ["detail.html"], "module": "product_detail", "example": "<img src=\"{$big_img}\" alt=\"\">"},
+  {"code": "{$medium_img}", "description": "상품 중간 이미지 - 상세 페이지용", "category": "product_image", "context": ["detail.html"], "module": "product_detail", "example": "<img src=\"{$medium_img}\" alt=\"\">"},
+  {"code": "{$tiny_img}", "description": "상품 축소 이미지 - 상세 페이지용", "category": "product_image", "context": ["detail.html"], "module": "product_detail", "example": "<img src=\"{$tiny_img}\" alt=\"\">"},
+  {"code": "{$small_img}", "description": "상품 썸네일 이미지 - 상세 페이지용", "category": "product_image", "context": ["detail.html"], "module": "product_detail", "example": "<img src=\"{$small_img}\" alt=\"\">"},
+  {"code": "{$product_name}", "description": "상품명", "category": "product", "context": ["detail.html", "list.html", "cart.html"], "module": "product_detail", "example": "<h1 class=\"product-name\">{$product_name}</h1>"},
+  {"code": "{$product_no}", "description": "상품 번호", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<input type=\"hidden\" name=\"product_no\" value=\"{$product_no}\">"},
+  {"code": "{$product_price}", "description": "상품 판매가", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<span class=\"price\">{$product_price}원</span>"},
+  {"code": "{$product_custom}", "description": "상품 시중가 (정가)", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<del class=\"original-price\">{$product_custom}원</del>"},
+  {"code": "{$product_summary}", "description": "상품 간략 설명", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<p class=\"summary\">{$product_summary}</p>"},
+  {"code": "{$prd_detail}", "description": "상품 상세 설명 (HTML)", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<div class=\"detail-content\">{$prd_detail}</div>"},
+  {"code": "{$prd_desc}", "description": "상품 설명 (텍스트)", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<p>{$prd_desc}</p>"},
+  {"code": "{$product_code}", "description": "상품 코드 (SKU)", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_code}</span>"},
+  {"code": "{$product_model}", "description": "모델명", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_model}</span>"},
+  {"code": "{$product_brand}", "description": "브랜드명", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<span class=\"brand\">{$product_brand}</span>"},
+  {"code": "{$product_manu}", "description": "제조사", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_manu}</span>"},
+  {"code": "{$product_origin}", "description": "원산지", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_origin}</span>"},
+  {"code": "{$product_material}", "description": "소재", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_material}</span>"},
+  {"code": "{$product_color}", "description": "색상", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_color}</span>"},
+  {"code": "{$product_size}", "description": "사이즈", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_size}</span>"},
+  {"code": "{$product_weight}", "description": "상품 중량", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_weight}kg</span>"},
+  {"code": "{$product_volume}", "description": "상품 부피", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_volume}</span>"},
+  {"code": "{$product_unit}", "description": "판매 단위", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$product_unit}</span>"},
+  {"code": "{$product_qty}", "description": "재고 수량", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>재고: {$product_qty}개</span>"},
+  {"code": "{$stock_quantity}", "description": "재고 수량 (품목별)", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$stock_quantity}</span>"},
+  {"code": "{$product_point}", "description": "적립금 (포인트)", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>적립금: {$product_point}P</span>"},
+  {"code": "{$product_icon}", "description": "상품 아이콘 (NEW, BEST 등)", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "{$product_icon}"},
+  {"code": "{$product_link}", "description": "상품 상세 페이지 URL", "category": "product", "context": ["list.html"], "module": "product_listmain", "example": "<a href=\"{$product_link}\">{$product_name}</a>"},
+  {"code": "{$wish_link}", "description": "관심상품 등록 URL", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<a href=\"{$wish_link}\">관심상품</a>"},
+  {"code": "{$basket_link}", "description": "장바구니 담기 URL", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<a href=\"{$basket_link}\">장바구니</a>"},
+  {"code": "{$buy_link}", "description": "바로구매 URL", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<a href=\"{$buy_link}\">바로구매</a>"},
+  {"code": "{$soldout}", "description": "품절 여부 (T/F)", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<!--@if({$soldout}=='T')-->품절<!--@endif-->"},
+  {"code": "{$display}", "description": "진열 여부 (T/F)", "category": "product", "context": ["list.html"], "module": "product_listmain", "example": "<!--@if({$display}=='T')-->노출<!--@endif-->"},
+  {"code": "{$selling}", "description": "판매 여부 (T/F)", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<!--@if({$selling}=='T')-->판매중<!--@endif-->"},
+  {"code": "{$review_cnt}", "description": "상품 리뷰 수", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<span>리뷰 {$review_cnt}개</span>"},
+  {"code": "{$qna_cnt}", "description": "상품 Q&A 수", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>Q&A {$qna_cnt}개</span>"},
+  {"code": "{$hits}", "description": "상품 조회수", "category": "product", "context": ["detail.html"], "module": "product_detail", "example": "<span>조회수: {$hits}</span>"},
+  {"code": "{$discount_price}", "description": "할인가 (할인 적용 후)", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<span class=\"sale-price\">{$discount_price}원</span>"},
+  {"code": "{$discount_rate}", "description": "할인율 (%)", "category": "product", "context": ["detail.html", "list.html"], "module": "product_detail", "example": "<span class=\"rate\">{$discount_rate}%</span>"},
+  {"code": "{$option_name}", "description": "옵션명", "category": "product_option", "context": ["detail.html"], "module": "product_detail", "example": "<label>{$option_name}</label>"},
+  {"code": "{$option_value}", "description": "옵션값", "category": "product_option", "context": ["detail.html"], "module": "product_detail", "example": "<option value=\"{$option_value}\">{$option_value}</option>"},
+  {"code": "{$option_price}", "description": "옵션 추가금액", "category": "product_option", "context": ["detail.html"], "module": "product_detail", "example": "<span>(+{$option_price}원)</span>"},
+  {"code": "{$option_stock}", "description": "옵션 재고", "category": "product_option", "context": ["detail.html"], "module": "product_detail", "example": "<span>재고: {$option_stock}</span>"},
+  {"code": "{$addinfo_name}", "description": "추가항목명", "category": "product_option", "context": ["detail.html"], "module": "product_detail", "example": "<label>{$addinfo_name}</label>"},
+  {"code": "{$addinfo_value}", "description": "추가항목값", "category": "product_option", "context": ["detail.html"], "module": "product_detail", "example": "<span>{$addinfo_value}</span>"},
+
+  {"code": "{$category_no}", "description": "카테고리 번호", "category": "category", "context": ["list.html", "navigation.html"], "module": "Layout_category", "example": "<a href=\"/product/list.html?cate_no={$category_no}\">{$name_or_img_tag}</a>"},
+  {"code": "{$link_product_list}", "description": "카테고리 링크 URL", "category": "category", "context": ["navigation.html", "menu.html"], "module": "Layout_category", "example": "<a href=\"{$link_product_list}\">{$name_or_img_tag}</a>"},
+  {"code": "{$name_or_img_tag}", "description": "카테고리명 또는 이미지", "category": "category", "context": ["navigation.html", "menu.html"], "module": "Layout_category", "example": "<a href=\"{$link_product_list}\">{$name_or_img_tag}</a>"},
+  {"code": "{$cate_name}", "description": "카테고리명 (텍스트만)", "category": "category", "context": ["list.html"], "module": "Layout_category", "example": "<h2>{$cate_name}</h2>"},
+  {"code": "{$cate_depth}", "description": "카테고리 깊이 (1~4)", "category": "category", "context": ["navigation.html"], "module": "Layout_category", "example": "<!--@if({$cate_depth}=='1')-->대분류<!--@endif-->"},
+  {"code": "{$product_cnt}", "description": "카테고리별 상품 수", "category": "category", "context": ["list.html"], "module": "Layout_category", "example": "<span>({$product_cnt})</span>"},
+
+  {"code": "{$mall_name}", "description": "쇼핑몰 이름", "category": "layout", "context": ["layout.html", "header.html"], "module": "Layout_LogoTop", "example": "<title>{$mall_name}</title>"},
+  {"code": "{$mall_id}", "description": "쇼핑몰 ID", "category": "layout", "context": ["*.html"], "module": "global", "example": "<meta name=\"mall_id\" content=\"{$mall_id}\">"},
+  {"code": "{$mall_url}", "description": "쇼핑몰 URL", "category": "layout", "context": ["*.html"], "module": "global", "example": "<link rel=\"canonical\" href=\"{$mall_url}\">"},
+  {"code": "{$mall_domain}", "description": "쇼핑몰 도메인", "category": "layout", "context": ["*.html"], "module": "global", "example": "<meta property=\"og:url\" content=\"https://{$mall_domain}\">"},
+  {"code": "{$mall_logo}", "description": "쇼핑몰 로고 이미지", "category": "layout", "context": ["header.html"], "module": "Layout_LogoTop", "example": "<img src=\"{$mall_logo}\" alt=\"{$mall_name}\">"},
+  {"code": "{$favicon}", "description": "파비콘 URL", "category": "layout", "context": ["layout.html"], "module": "global", "example": "<link rel=\"shortcut icon\" href=\"{$favicon}\">"},
+  {"code": "{$skin_name}", "description": "현재 스킨 이름", "category": "layout", "context": ["*.html"], "module": "global", "example": "<!-- Skin: {$skin_name} -->"},
+  {"code": "{$skin_path}", "description": "스킨 경로", "category": "layout", "context": ["*.html"], "module": "global", "example": "<link rel=\"stylesheet\" href=\"{$skin_path}/css/style.css\">"},
+  {"code": "{$current_page}", "description": "현재 페이지 경로", "category": "layout", "context": ["*.html"], "module": "global", "example": "<!--@if({$current_page}=='index')-->메인<!--@endif-->"},
+  {"code": "{$company_name}", "description": "회사명", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>{$company_name}</span>"},
+  {"code": "{$ceo_name}", "description": "대표자명", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>대표: {$ceo_name}</span>"},
+  {"code": "{$address}", "description": "회사 주소", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>{$address}</span>"},
+  {"code": "{$phone}", "description": "전화번호", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>TEL: {$phone}</span>"},
+  {"code": "{$fax}", "description": "팩스번호", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>FAX: {$fax}</span>"},
+  {"code": "{$email}", "description": "이메일", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<a href=\"mailto:{$email}\">{$email}</a>"},
+  {"code": "{$business_no}", "description": "사업자등록번호", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>사업자등록번호: {$business_no}</span>"},
+  {"code": "{$network_no}", "description": "통신판매업신고번호", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>통신판매업신고: {$network_no}</span>"},
+  {"code": "{$privacy_manager}", "description": "개인정보관리책임자", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>개인정보관리책임자: {$privacy_manager}</span>"},
+  {"code": "{$copyright}", "description": "저작권 문구", "category": "layout", "context": ["footer.html"], "module": "xans-layout-footer", "example": "<span>{$copyright}</span>"},
+
+  {"code": "{$name}", "description": "회원 이름", "category": "member", "context": ["mypage.html", "order.html"], "module": "member_info", "example": "<span class=\"member-name\">{$name}</span>"},
+  {"code": "{$id}", "description": "회원 아이디", "category": "member", "context": ["mypage.html"], "module": "member_info", "example": "<span class=\"member-id\">{$id}</span>"},
+  {"code": "{$member_email}", "description": "회원 이메일", "category": "member", "context": ["mypage.html", "order.html"], "module": "member_info", "example": "<input type=\"email\" value=\"{$member_email}\">"},
+  {"code": "{$phone}", "description": "회원 연락처", "category": "member", "context": ["mypage.html", "order.html"], "module": "member_info", "example": "<input type=\"tel\" value=\"{$phone}\">"},
+  {"code": "{$cellphone}", "description": "회원 휴대폰", "category": "member", "context": ["mypage.html", "order.html"], "module": "member_info", "example": "<input type=\"tel\" value=\"{$cellphone}\">"},
+  {"code": "{$zipcode}", "description": "우편번호", "category": "member", "context": ["mypage.html", "order.html"], "module": "member_info", "example": "<input type=\"text\" value=\"{$zipcode}\">"},
+  {"code": "{$address1}", "description": "기본 주소", "category": "member", "context": ["mypage.html", "order.html"], "module": "member_info", "example": "<input type=\"text\" value=\"{$address1}\">"},
+  {"code": "{$address2}", "description": "상세 주소", "category": "member", "context": ["mypage.html", "order.html"], "module": "member_info", "example": "<input type=\"text\" value=\"{$address2}\">"},
+  {"code": "{$birthday}", "description": "생년월일", "category": "member", "context": ["mypage.html"], "module": "member_info", "example": "<span>{$birthday}</span>"},
+  {"code": "{$gender}", "description": "성별 (M/F)", "category": "member", "context": ["mypage.html"], "module": "member_info", "example": "<!--@if({$gender}=='M')-->남성<!--@endif-->"},
+  {"code": "{$grade_name}", "description": "회원 등급명", "category": "member", "context": ["mypage.html"], "module": "member_info", "example": "<span class=\"grade\">{$grade_name}</span>"},
+  {"code": "{$total_point}", "description": "보유 적립금", "category": "member", "context": ["mypage.html"], "module": "member_info", "example": "<span>적립금: {$total_point}원</span>"},
+  {"code": "{$total_credit}", "description": "보유 예치금", "category": "member", "context": ["mypage.html"], "module": "member_info", "example": "<span>예치금: {$total_credit}원</span>"},
+  {"code": "{$total_coupon}", "description": "보유 쿠폰 수", "category": "member", "context": ["mypage.html"], "module": "member_info", "example": "<span>쿠폰: {$total_coupon}개</span>"},
+  {"code": "{$order_count}", "description": "총 주문 횟수", "category": "member", "context": ["mypage.html"], "module": "member_info", "example": "<span>주문: {$order_count}회</span>"},
+  {"code": "{$login_link}", "description": "로그인 페이지 URL", "category": "member", "context": ["header.html"], "module": "Layout_LogoTop", "example": "<a href=\"{$login_link}\">로그인</a>"},
+  {"code": "{$logout_link}", "description": "로그아웃 URL", "category": "member", "context": ["header.html"], "module": "Layout_LogoTop", "example": "<a href=\"{$logout_link}\">로그아웃</a>"},
+  {"code": "{$join_link}", "description": "회원가입 페이지 URL", "category": "member", "context": ["header.html"], "module": "Layout_LogoTop", "example": "<a href=\"{$join_link}\">회원가입</a>"},
+  {"code": "{$mypage_link}", "description": "마이페이지 URL", "category": "member", "context": ["header.html"], "module": "Layout_LogoTop", "example": "<a href=\"{$mypage_link}\">마이페이지</a>"},
+  {"code": "{$is_logged}", "description": "로그인 여부 (T/F)", "category": "member", "context": ["*.html"], "module": "global", "example": "<!--@if({$is_logged}=='T')-->로그인됨<!--@endif-->"},
+
+  {"code": "{$order_id}", "description": "주문 번호", "category": "order", "context": ["order_complete.html", "order_detail.html"], "module": "order_form", "example": "<span class=\"order-id\">{$order_id}</span>"},
+  {"code": "{$order_date}", "description": "주문 일시", "category": "order", "context": ["order_complete.html"], "module": "order_form", "example": "<span class=\"order-date\">{$order_date}</span>"},
+  {"code": "{$order_status}", "description": "주문 상태", "category": "order", "context": ["order_detail.html"], "module": "order_form", "example": "<span>{$order_status}</span>"},
+  {"code": "{$total_price}", "description": "주문 총 금액", "category": "order", "context": ["cart.html", "order.html"], "module": "order_form", "example": "<span class=\"total\">{$total_price}원</span>"},
+  {"code": "{$product_price_total}", "description": "상품 금액 합계", "category": "order", "context": ["cart.html", "order.html"], "module": "order_form", "example": "<span>{$product_price_total}원</span>"},
+  {"code": "{$discount_total}", "description": "할인 금액 합계", "category": "order", "context": ["cart.html", "order.html"], "module": "order_form", "example": "<span>-{$discount_total}원</span>"},
+  {"code": "{$shipping_fee}", "description": "배송비", "category": "order", "context": ["cart.html", "order.html"], "module": "order_form", "example": "<span>배송비: {$shipping_fee}원</span>"},
+  {"code": "{$use_point}", "description": "사용 적립금", "category": "order", "context": ["order.html"], "module": "order_form", "example": "<span>적립금: -{$use_point}원</span>"},
+  {"code": "{$use_credit}", "description": "사용 예치금", "category": "order", "context": ["order.html"], "module": "order_form", "example": "<span>예치금: -{$use_credit}원</span>"},
+  {"code": "{$coupon_discount}", "description": "쿠폰 할인 금액", "category": "order", "context": ["order.html"], "module": "order_form", "example": "<span>쿠폰: -{$coupon_discount}원</span>"},
+  {"code": "{$payment_method}", "description": "결제 수단", "category": "order", "context": ["order_complete.html"], "module": "order_form", "example": "<span>결제수단: {$payment_method}</span>"},
+  {"code": "{$receiver_name}", "description": "수령인 이름", "category": "order", "context": ["order.html", "order_detail.html"], "module": "order_form", "example": "<input type=\"text\" value=\"{$receiver_name}\">"},
+  {"code": "{$receiver_phone}", "description": "수령인 연락처", "category": "order", "context": ["order.html", "order_detail.html"], "module": "order_form", "example": "<input type=\"tel\" value=\"{$receiver_phone}\">"},
+  {"code": "{$receiver_address}", "description": "배송 주소", "category": "order", "context": ["order.html", "order_detail.html"], "module": "order_form", "example": "<span>{$receiver_address}</span>"},
+  {"code": "{$delivery_memo}", "description": "배송 메모", "category": "order", "context": ["order.html"], "module": "order_form", "example": "<textarea>{$delivery_memo}</textarea>"},
+  {"code": "{$tracking_no}", "description": "송장 번호", "category": "order", "context": ["order_detail.html"], "module": "order_form", "example": "<span>송장번호: {$tracking_no}</span>"},
+  {"code": "{$carrier_name}", "description": "택배사명", "category": "order", "context": ["order_detail.html"], "module": "order_form", "example": "<span>{$carrier_name}</span>"},
+
+  {"code": "{$cart_count}", "description": "장바구니 상품 수", "category": "cart", "context": ["header.html", "cart.html"], "module": "Layout_LogoTop", "example": "<span class=\"cart-count\">{$cart_count}</span>"},
+  {"code": "{$cart_link}", "description": "장바구니 페이지 URL", "category": "cart", "context": ["header.html"], "module": "Layout_LogoTop", "example": "<a href=\"{$cart_link}\">장바구니({$cart_count})</a>"},
+  {"code": "{$wish_count}", "description": "관심상품 수", "category": "cart", "context": ["header.html", "mypage.html"], "module": "Layout_LogoTop", "example": "<span>{$wish_count}</span>"},
+  {"code": "{$wish_link}", "description": "관심상품 페이지 URL", "category": "cart", "context": ["header.html"], "module": "Layout_LogoTop", "example": "<a href=\"{$wish_link}\">위시리스트</a>"},
+
+  {"code": "{$board_name}", "description": "게시판 이름", "category": "board", "context": ["board_list.html", "board_view.html"], "module": "board_list", "example": "<h2>{$board_name}</h2>"},
+  {"code": "{$board_no}", "description": "게시판 번호", "category": "board", "context": ["board_list.html"], "module": "board_list", "example": "<input type=\"hidden\" value=\"{$board_no}\">"},
+  {"code": "{$article_no}", "description": "게시글 번호", "category": "board", "context": ["board_view.html"], "module": "board_view", "example": "<span>No.{$article_no}</span>"},
+  {"code": "{$article_title}", "description": "게시글 제목", "category": "board", "context": ["board_list.html", "board_view.html"], "module": "board_list", "example": "<a href=\"...\">{$article_title}</a>"},
+  {"code": "{$article_content}", "description": "게시글 내용", "category": "board", "context": ["board_view.html"], "module": "board_view", "example": "<div class=\"content\">{$article_content}</div>"},
+  {"code": "{$article_writer}", "description": "작성자", "category": "board", "context": ["board_list.html", "board_view.html"], "module": "board_list", "example": "<span>{$article_writer}</span>"},
+  {"code": "{$article_date}", "description": "작성일", "category": "board", "context": ["board_list.html", "board_view.html"], "module": "board_list", "example": "<span>{$article_date}</span>"},
+  {"code": "{$article_hits}", "description": "조회수", "category": "board", "context": ["board_list.html", "board_view.html"], "module": "board_list", "example": "<span>{$article_hits}</span>"},
+  {"code": "{$comment_cnt}", "description": "댓글 수", "category": "board", "context": ["board_list.html"], "module": "board_list", "example": "<span>[{$comment_cnt}]</span>"},
+  {"code": "{$reply_content}", "description": "답변 내용", "category": "board", "context": ["board_view.html"], "module": "board_view", "example": "<div class=\"reply\">{$reply_content}</div>"},
+
+  {"code": "{$review_title}", "description": "리뷰 제목", "category": "review", "context": ["review_list.html"], "module": "product_review", "example": "<span>{$review_title}</span>"},
+  {"code": "{$review_content}", "description": "리뷰 내용", "category": "review", "context": ["review_list.html", "review_view.html"], "module": "product_review", "example": "<p>{$review_content}</p>"},
+  {"code": "{$review_score}", "description": "리뷰 평점 (1-5)", "category": "review", "context": ["review_list.html"], "module": "product_review", "example": "<span class=\"score\">{$review_score}</span>"},
+  {"code": "{$review_writer}", "description": "리뷰 작성자", "category": "review", "context": ["review_list.html"], "module": "product_review", "example": "<span>{$review_writer}</span>"},
+  {"code": "{$review_date}", "description": "리뷰 작성일", "category": "review", "context": ["review_list.html"], "module": "product_review", "example": "<span>{$review_date}</span>"},
+  {"code": "{$review_image}", "description": "리뷰 이미지", "category": "review", "context": ["review_list.html"], "module": "product_review", "example": "<img src=\"{$review_image}\">"},
+  {"code": "{$avg_score}", "description": "평균 평점", "category": "review", "context": ["detail.html"], "module": "product_review", "example": "<span class=\"avg\">{$avg_score}</span>"},
+
+  {"code": "{$coupon_name}", "description": "쿠폰 이름", "category": "coupon", "context": ["coupon_list.html"], "module": "coupon_list", "example": "<span>{$coupon_name}</span>"},
+  {"code": "{$coupon_benefit}", "description": "쿠폰 혜택 (금액/비율)", "category": "coupon", "context": ["coupon_list.html"], "module": "coupon_list", "example": "<span>{$coupon_benefit}</span>"},
+  {"code": "{$coupon_period}", "description": "쿠폰 유효기간", "category": "coupon", "context": ["coupon_list.html"], "module": "coupon_list", "example": "<span>~{$coupon_period}</span>"},
+  {"code": "{$coupon_min_price}", "description": "쿠폰 최소 주문금액", "category": "coupon", "context": ["coupon_list.html"], "module": "coupon_list", "example": "<span>{$coupon_min_price}원 이상</span>"},
+
+  {"code": "{$banner_image}", "description": "배너 이미지 URL", "category": "banner", "context": ["index.html"], "module": "banner_slide", "example": "<img src=\"{$banner_image}\">"},
+  {"code": "{$banner_link}", "description": "배너 링크 URL", "category": "banner", "context": ["index.html"], "module": "banner_slide", "example": "<a href=\"{$banner_link}\"><img src=\"{$banner_image}\"></a>"},
+  {"code": "{$banner_text}", "description": "배너 텍스트", "category": "banner", "context": ["index.html"], "module": "banner_slide", "example": "<span>{$banner_text}</span>"},
+  {"code": "{$popup_image}", "description": "팝업 이미지", "category": "banner", "context": ["index.html"], "module": "popup", "example": "<img src=\"{$popup_image}\">"},
+  {"code": "{$popup_link}", "description": "팝업 링크", "category": "banner", "context": ["index.html"], "module": "popup", "example": "<a href=\"{$popup_link}\">"},
+
+  {"code": "{$search_keyword}", "description": "검색 키워드", "category": "search", "context": ["search.html"], "module": "search_result", "example": "<strong>{$search_keyword}</strong> 검색 결과"},
+  {"code": "{$search_count}", "description": "검색 결과 수", "category": "search", "context": ["search.html"], "module": "search_result", "example": "<span>총 {$search_count}개</span>"},
+  {"code": "{$total_count}", "description": "전체 개수 (페이징용)", "category": "paging", "context": ["list.html", "board_list.html"], "module": "paging", "example": "<span>총 {$total_count}개</span>"},
+  {"code": "{$page}", "description": "현재 페이지 번호", "category": "paging", "context": ["list.html", "board_list.html"], "module": "paging", "example": "<span>{$page}페이지</span>"},
+  {"code": "{$total_page}", "description": "전체 페이지 수", "category": "paging", "context": ["list.html", "board_list.html"], "module": "paging", "example": "<span>{$page}/{$total_page}</span>"},
+  {"code": "{$first_page_link}", "description": "첫 페이지 URL", "category": "paging", "context": ["list.html"], "module": "paging", "example": "<a href=\"{$first_page_link}\">처음</a>"},
+  {"code": "{$prev_page_link}", "description": "이전 페이지 URL", "category": "paging", "context": ["list.html"], "module": "paging", "example": "<a href=\"{$prev_page_link}\">이전</a>"},
+  {"code": "{$next_page_link}", "description": "다음 페이지 URL", "category": "paging", "context": ["list.html"], "module": "paging", "example": "<a href=\"{$next_page_link}\">다음</a>"},
+  {"code": "{$last_page_link}", "description": "마지막 페이지 URL", "category": "paging", "context": ["list.html"], "module": "paging", "example": "<a href=\"{$last_page_link}\">마지막</a>"},
+
+  {"code": "{$today}", "description": "오늘 날짜 (YYYY-MM-DD)", "category": "system", "context": ["*.html"], "module": "global", "example": "<span>{$today}</span>"},
+  {"code": "{$now}", "description": "현재 시간", "category": "system", "context": ["*.html"], "module": "global", "example": "<span>{$now}</span>"},
+  {"code": "{$currency}", "description": "통화 단위", "category": "system", "context": ["*.html"], "module": "global", "example": "<span>{$product_price}{$currency}</span>"},
+  {"code": "{$lang}", "description": "현재 언어 코드", "category": "system", "context": ["*.html"], "module": "global", "example": "<!--@if({$lang}=='ko_KR')-->한국어<!--@endif-->"}
 ]

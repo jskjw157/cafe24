@@ -1,0 +1,436 @@
+@charset "utf-8";
+
+/* ============================================================
+   HAAR Theme CSS - Chrome Hearts Inspired Gothic Minimalism
+   ============================================================ */
+
+/* Google Fonts Import */
+@import url('https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700;900&family=Inter:wght@400;500;600;700&family=Pirata+One&display=swap');
+
+/* ============================================================
+   Base Overrides
+   ============================================================ */
+
+body.theme-haar {
+  font-family: var(--font-sans);
+  background: var(--color-white);
+  color: var(--color-black);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================================================
+   Button System
+   ============================================================ */
+
+/* Primary Button (Black Background) */
+.haar-btn-primary {
+  display: inline-block;
+  width: 100%;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 14px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+  text-align: center;
+  text-decoration: none;
+}
+
+.haar-btn-primary:hover {
+  background-color: var(--gray-800);
+  text-decoration: none;
+}
+
+.haar-btn-primary:disabled,
+.haar-btn-primary.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Secondary Button (White Background, Black Border) */
+.haar-btn-secondary {
+  display: inline-block;
+  width: 100%;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  padding: 14px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border: 1px solid var(--color-black);
+  border-radius: 0;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-align: center;
+  text-decoration: none;
+}
+
+.haar-btn-secondary:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
+.haar-btn-secondary:disabled,
+.haar-btn-secondary.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Full Width Button */
+.haar-btn-full {
+  width: 100%;
+}
+
+/* ============================================================
+   Input Fields
+   ============================================================ */
+
+.haar-input {
+  width: 100%;
+  border: 1px solid var(--color-black);
+  padding: 12px 16px;
+  font-size: 13px;
+  font-family: var(--font-sans);
+  color: var(--color-black);
+  background-color: var(--color-white);
+  border-radius: 0;
+  outline: none;
+  transition: border-color var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.haar-input:focus {
+  border-color: var(--color-black);
+  box-shadow: 0 0 0 1px var(--color-black);
+}
+
+.haar-input::placeholder {
+  opacity: 0.4;
+  color: var(--color-black);
+}
+
+/* Textarea */
+textarea.haar-input {
+  min-height: 120px;
+  resize: vertical;
+}
+
+/* Select */
+select.haar-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23000' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+/* ============================================================
+   Labels
+   ============================================================ */
+
+.haar-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+/* ============================================================
+   Image Effects
+   ============================================================ */
+
+.haar-img {
+  filter: grayscale(100%);
+  transition: filter var(--transition-slow), transform var(--transition-slow);
+}
+
+.haar-img:hover {
+  filter: grayscale(0%);
+}
+
+/* Product Image Hover with Scale */
+.haar-img-scale {
+  filter: grayscale(100%);
+  transition: all var(--transition-slow);
+}
+
+.haar-img-scale:hover {
+  filter: grayscale(0%);
+  transform: scale(1.02);
+}
+
+/* ============================================================
+   Hover Effects
+   ============================================================ */
+
+.haar-hover {
+  transition: opacity var(--transition-normal);
+}
+
+.haar-hover:hover {
+  opacity: 0.5;
+}
+
+/* ============================================================
+   Grain Overlay
+   ============================================================ */
+
+.haar-grain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.15;
+  background-image: url('https://grainy-gradients.vercel.app/noise.svg');
+  background-repeat: repeat;
+}
+
+/* ============================================================
+   Typography Utilities
+   ============================================================ */
+
+/* Section Heading */
+.haar-section-title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+/* Product Name */
+.haar-product-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Product Price */
+.haar-product-price {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+/* Body Text */
+.haar-body-text {
+  font-size: 12px;
+  line-height: 1.7;
+  font-weight: 500;
+  opacity: 0.7;
+  letter-spacing: 0.03em;
+}
+
+/* ============================================================
+   Badge Components
+   ============================================================ */
+
+.haar-badge {
+  display: inline-block;
+  padding: 4px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-normal);
+  text-transform: uppercase;
+}
+
+.haar-badge-soldout {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+.haar-badge-new {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+/* ============================================================
+   Link Utilities
+   ============================================================ */
+
+.haar-link {
+  color: var(--color-black);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+}
+
+.haar-link:hover {
+  opacity: 0.5;
+  text-decoration: none;
+}
+
+.haar-link-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.haar-link-underline:hover {
+  text-decoration: none;
+}
+
+/* ============================================================
+   Checkbox & Radio
+   ============================================================ */
+
+.haar-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.haar-checkbox-box {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--color-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.haar-checkbox-check {
+  width: 10px;
+  height: 10px;
+  background-color: var(--color-black);
+}
+
+.haar-checkbox input[type="checkbox"],
+.haar-checkbox input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.haar-checkbox-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: opacity var(--transition-normal);
+}
+
+.haar-checkbox:hover .haar-checkbox-label {
+  opacity: 0.6;
+}
+
+/* Radio Button */
+.haar-radio-circle {
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-black);
+  border-radius: 50%;
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+
+/* Display */
+.haar-hidden {
+  display: none;
+}
+
+.haar-block {
+  display: block;
+}
+
+.haar-flex {
+  display: flex;
+}
+
+.haar-grid {
+  display: grid;
+}
+
+/* Text Alignment */
+.haar-text-center {
+  text-align: center;
+}
+
+.haar-text-left {
+  text-align: left;
+}
+
+.haar-text-right {
+  text-align: right;
+}
+
+/* Opacity */
+.haar-opacity-40 {
+  opacity: 0.4;
+}
+
+.haar-opacity-60 {
+  opacity: 0.6;
+}
+
+.haar-opacity-70 {
+  opacity: 0.7;
+}
+
+.haar-opacity-80 {
+  opacity: 0.8;
+}
+
+/* ============================================================
+   Responsive Utilities
+   ============================================================ */
+
+@media (max-width: 767px) {
+  .haar-hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .haar-hide-desktop {
+    display: none !important;
+  }
+}
+
+/* ============================================================
+   Accessibility
+   ============================================================ */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus Visible */
+.haar-btn-primary:focus-visible,
+.haar-btn-secondary:focus-visible,
+.haar-input:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}

@@ -1,0 +1,63 @@
+:root {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-gothic: "Gothic A1", "Inter", sans-serif;
+  --font-pirata: "Pirata One", "Times New Roman", serif;
+
+  --color-black: #000000;
+  --color-white: #ffffff;
+  --color-silver: #c0c0c0;
+  --color-gray-100: #f5f5f5;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-700: #374151;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.875rem;
+  --font-size-5xl: 3rem;
+
+  --line-height-tight: 1.1;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.7;
+
+  --tracking-wide: 0.025em;
+  --tracking-widest: 0.1em;
+  --tracking-hair: 0.2em;
+
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+
+  --radius-sm: 2px;
+  --radius-md: 6px;
+  --radius-lg: 12px;
+
+  --border-thin: 1px solid var(--color-black);
+  --border-heavy: 2px solid var(--color-black);
+
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.08);
+
+  --ease-standard: ease;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.3, 0, 0, 1);
+
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 90rem;
+
+  --container-max: 80rem;
+  --container-narrow: 42rem;
+  --container-modal: 28rem;
+}

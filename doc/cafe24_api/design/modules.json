@@ -1,153 +1,67 @@
 [
-  {
-    "name": "Layout_LogoTop",
-    "description": "로고 및 상단 네비게이션 영역 표시 모듈",
-    "category": "Layout",
-    "page_type": "all",
-    "variables": [
-      "mall_name",
-      "mall_logo"
-    ]
-  },
-  {
-    "name": "Layout_category",
-    "description": "카테고리 목록 표시 모듈",
-    "category": "Layout",
-    "page_type": "all",
-    "variables": [
-      "link_product_list",
-      "name_or_img_tag"
-    ]
-  },
-  {
-    "name": "product_listmain",
-    "description": "메인 페이지 상품 목록 모듈",
-    "category": "Product",
-    "page_type": "index.html",
-    "variables": [
-      "image_big",
-      "image_medium",
-      "product_name",
-      "product_price"
-    ]
-  },
-  {
-    "name": "product_listrecommend",
-    "description": "추천 상품 목록 모듈",
-    "category": "Product",
-    "page_type": "list.html",
-    "variables": [
-      "image_medium",
-      "product_name",
-      "product_price"
-    ]
-  },
-  {
-    "name": "product_listnew",
-    "description": "신상품 목록 모듈",
-    "category": "Product",
-    "page_type": "list.html",
-    "variables": [
-      "image_medium",
-      "product_name",
-      "product_price"
-    ]
-  },
-  {
-    "name": "product_listnormal",
-    "description": "일반 상품 목록 모듈",
-    "category": "Product",
-    "page_type": "list.html",
-    "variables": [
-      "image_medium",
-      "product_name",
-      "product_price"
-    ]
-  },
-  {
-    "name": "product_detail",
-    "description": "상품 상세 정보 모듈",
-    "category": "Product",
-    "page_type": "detail.html",
-    "variables": [
-      "big_img",
-      "product_name",
-      "product_price",
-      "prd_detail"
-    ]
-  },
-  {
-    "name": "product_addimage",
-    "description": "상품 추가 이미지 모듈",
-    "category": "Product",
-    "page_type": "detail.html",
-    "variables": [
-      "big_img",
-      "medium_img",
-      "small_img"
-    ]
-  },
-  {
-    "name": "product_relation",
-    "description": "관련 상품 모듈",
-    "category": "Product",
-    "page_type": "detail.html",
-    "variables": [
-      "image_medium",
-      "product_name"
-    ]
-  },
-  {
-    "name": "order_form",
-    "description": "주문서 작성 모듈",
-    "category": "Order",
-    "page_type": "order.html",
-    "variables": [
-      "name",
-      "email",
-      "total_price"
-    ]
-  },
-  {
-    "name": "member_login",
-    "description": "로그인 모듈",
-    "category": "Member",
-    "page_type": "login.html",
-    "variables": [
-      "id"
-    ]
-  },
-  {
-    "name": "member_join",
-    "description": "회원가입 모듈",
-    "category": "Member",
-    "page_type": "join.html",
-    "variables": [
-      "name",
-      "id",
-      "email"
-    ]
-  },
-  {
-    "name": "board_list",
-    "description": "게시판 목록 모듈",
-    "category": "Board",
-    "page_type": "board_list.html",
-    "variables": [
-      "title",
-      "writer",
-      "date"
-    ]
-  },
-  {
-    "name": "xans-layout-footer",
-    "description": "푸터 모듈",
-    "category": "Layout",
-    "page_type": "all",
-    "variables": [
-      "company_name",
-      "ceo_name",
-      "address"
-    ]
-  }
+  {"name": "Layout_LogoTop", "description": "로고 및 상단 네비게이션 영역", "category": "Layout", "page_type": "all", "variables": ["mall_name", "mall_logo", "login_link", "logout_link", "join_link", "mypage_link", "cart_count", "wish_count"], "module_no": 3782},
+  {"name": "Layout_Bookmark", "description": "즐겨찾기/북마크 영역", "category": "Layout", "page_type": "all", "variables": ["bookmark_link"], "module_no": 3783},
+  {"name": "Layout_QuickMenu", "description": "퀵메뉴 (사이드 플로팅)", "category": "Layout", "page_type": "all", "variables": ["recent_products", "quick_menu_links"], "module_no": 3786},
+  {"name": "Layout_SearchBar", "description": "검색 바", "category": "Layout", "page_type": "all", "variables": ["search_keyword", "search_action"], "module_no": 3790},
+  {"name": "Layout_category", "description": "카테고리 목록/메뉴", "category": "Layout", "page_type": "all", "variables": ["link_product_list", "name_or_img_tag", "cate_depth", "category_no"], "module_no": 3791},
+  {"name": "xans-layout-footer", "description": "푸터 영역", "category": "Layout", "page_type": "all", "variables": ["company_name", "ceo_name", "address", "phone", "fax", "email", "business_no", "network_no", "privacy_manager", "copyright"], "module_no": 3811},
+  {"name": "Layout_GNB", "description": "글로벌 네비게이션 바", "category": "Layout", "page_type": "all", "variables": ["menu_items", "submenu_items"], "module_no": 3812},
+  {"name": "Layout_SNB", "description": "사이드 네비게이션 바", "category": "Layout", "page_type": "all", "variables": ["snb_items"], "module_no": 3813},
+  {"name": "Layout_BreadCrumb", "description": "브레드크럼 (경로 표시)", "category": "Layout", "page_type": "all", "variables": ["breadcrumb_items", "current_page"], "module_no": 3814},
+
+  {"name": "product_listmain", "description": "메인 페이지 상품 목록 (추천/신상품/베스트)", "category": "Product", "page_type": "index.html", "variables": ["image_big", "image_medium", "image_tiny", "image_small", "product_name", "product_price", "product_custom", "discount_rate", "product_icon", "product_link"], "module_no": 3822},
+  {"name": "product_listrecommend", "description": "추천 상품 목록", "category": "Product", "page_type": "list.html", "variables": ["image_medium", "product_name", "product_price", "discount_price", "product_link"], "module_no": 3823},
+  {"name": "product_listnew", "description": "신상품 목록", "category": "Product", "page_type": "list.html", "variables": ["image_medium", "product_name", "product_price", "product_link"], "module_no": 3824},
+  {"name": "product_listnormal", "description": "일반 상품 목록 (카테고리/검색 결과)", "category": "Product", "page_type": "list.html", "variables": ["image_medium", "product_name", "product_price", "product_custom", "discount_rate", "soldout", "product_link", "review_cnt"], "module_no": 3825},
+  {"name": "product_listbest", "description": "베스트 상품 목록", "category": "Product", "page_type": "list.html", "variables": ["image_medium", "product_name", "product_price", "rank_no"], "module_no": 3826},
+  {"name": "product_detail", "description": "상품 상세 정보", "category": "Product", "page_type": "detail.html", "variables": ["big_img", "medium_img", "tiny_img", "small_img", "product_name", "product_no", "product_price", "product_custom", "product_summary", "prd_detail", "product_brand", "product_model", "product_code", "soldout", "selling", "product_point", "review_cnt", "qna_cnt", "hits"], "module_no": 3828},
+  {"name": "product_addimage", "description": "상품 추가 이미지 (상세 갤러리)", "category": "Product", "page_type": "detail.html", "variables": ["big_img", "medium_img", "small_img"], "module_no": 3829},
+  {"name": "product_relation", "description": "관련 상품 목록", "category": "Product", "page_type": "detail.html", "variables": ["image_medium", "product_name", "product_price", "product_link"], "module_no": 3830},
+  {"name": "product_option", "description": "상품 옵션 선택", "category": "Product", "page_type": "detail.html", "variables": ["option_name", "option_value", "option_price", "option_stock"], "module_no": 3831},
+  {"name": "product_addinfo", "description": "상품 추가 정보 입력", "category": "Product", "page_type": "detail.html", "variables": ["addinfo_name", "addinfo_value"], "module_no": 3832},
+  {"name": "product_review", "description": "상품 리뷰 목록", "category": "Product", "page_type": "detail.html", "variables": ["review_title", "review_content", "review_score", "review_writer", "review_date", "review_image", "avg_score"], "module_no": 3833},
+  {"name": "product_qna", "description": "상품 Q&A 목록", "category": "Product", "page_type": "detail.html", "variables": ["article_title", "article_content", "article_writer", "article_date", "reply_content"], "module_no": 3834},
+  {"name": "product_wishlist", "description": "관심상품 목록", "category": "Product", "page_type": "mypage.html", "variables": ["image_medium", "product_name", "product_price", "product_link", "soldout"], "module_no": 3875},
+  {"name": "product_recentview", "description": "최근 본 상품", "category": "Product", "page_type": "all", "variables": ["image_small", "product_name", "product_link"], "module_no": 3876},
+  {"name": "product_sizeguide", "description": "사이즈 가이드", "category": "Product", "page_type": "detail.html", "variables": ["size_table", "size_image"], "module_no": 6422},
+
+  {"name": "order_basket", "description": "장바구니", "category": "Order", "page_type": "cart.html", "variables": ["image_tiny", "product_name", "option_value", "product_price", "quantity", "total_price", "shipping_fee"], "module_no": 3840},
+  {"name": "order_form", "description": "주문서 작성", "category": "Order", "page_type": "order.html", "variables": ["receiver_name", "receiver_phone", "receiver_address", "delivery_memo", "total_price", "discount_total", "shipping_fee", "use_point", "use_credit", "coupon_discount", "payment_method"], "module_no": 3843},
+  {"name": "order_complete", "description": "주문 완료", "category": "Order", "page_type": "order_complete.html", "variables": ["order_id", "order_date", "total_price", "payment_method"], "module_no": 3844},
+  {"name": "order_history", "description": "주문 내역 목록", "category": "Order", "page_type": "mypage.html", "variables": ["order_id", "order_date", "order_status", "product_name", "total_price"], "module_no": 3845},
+  {"name": "order_detail", "description": "주문 상세 정보", "category": "Order", "page_type": "order_detail.html", "variables": ["order_id", "order_date", "order_status", "product_name", "receiver_name", "receiver_address", "tracking_no", "carrier_name"], "module_no": 3846},
+
+  {"name": "member_login", "description": "로그인 폼", "category": "Member", "page_type": "login.html", "variables": ["id", "login_action"], "module_no": 3851},
+  {"name": "member_join", "description": "회원가입 폼", "category": "Member", "page_type": "join.html", "variables": ["name", "id", "email", "phone", "cellphone", "zipcode", "address1", "address2", "birthday", "gender"], "module_no": 3857},
+  {"name": "member_modify", "description": "회원정보 수정", "category": "Member", "page_type": "mypage.html", "variables": ["name", "id", "member_email", "phone", "cellphone", "address1", "address2", "birthday"], "module_no": 3858},
+  {"name": "member_info", "description": "회원 정보 표시", "category": "Member", "page_type": "mypage.html", "variables": ["name", "id", "grade_name", "total_point", "total_credit", "total_coupon", "order_count"], "module_no": 3859},
+  {"name": "member_myshopping", "description": "마이페이지 메인", "category": "Member", "page_type": "mypage.html", "variables": ["name", "grade_name", "total_point", "wish_count", "order_count"], "module_no": 3860},
+  {"name": "member_couponlist", "description": "보유 쿠폰 목록", "category": "Member", "page_type": "mypage.html", "variables": ["coupon_name", "coupon_benefit", "coupon_period", "coupon_min_price"], "module_no": 3861},
+  {"name": "member_pointlist", "description": "적립금 내역", "category": "Member", "page_type": "mypage.html", "variables": ["point_date", "point_amount", "point_reason", "total_point"], "module_no": 3862},
+  {"name": "member_find_id", "description": "아이디 찾기", "category": "Member", "page_type": "findid.html", "variables": ["name", "email"], "module_no": 3863},
+  {"name": "member_find_pw", "description": "비밀번호 찾기", "category": "Member", "page_type": "findpw.html", "variables": ["id", "email"], "module_no": 3864},
+  {"name": "member_address", "description": "배송지 관리", "category": "Member", "page_type": "mypage.html", "variables": ["receiver_name", "zipcode", "address1", "address2", "phone"], "module_no": 3865},
+
+  {"name": "board_list", "description": "게시판 목록", "category": "Board", "page_type": "board_list.html", "variables": ["board_name", "article_no", "article_title", "article_writer", "article_date", "article_hits", "comment_cnt"], "module_no": 3897},
+  {"name": "board_view", "description": "게시글 상세", "category": "Board", "page_type": "board_view.html", "variables": ["article_title", "article_content", "article_writer", "article_date", "article_hits", "reply_content"], "module_no": 3898},
+  {"name": "board_write", "description": "게시글 작성", "category": "Board", "page_type": "board_write.html", "variables": ["article_title", "article_content"], "module_no": 3899},
+  {"name": "board_comment", "description": "댓글 목록", "category": "Board", "page_type": "board_view.html", "variables": ["comment_content", "comment_writer", "comment_date"], "module_no": 3900},
+  {"name": "board_gallery", "description": "갤러리형 게시판", "category": "Board", "page_type": "board_list.html", "variables": ["thumbnail_image", "article_title", "article_date"], "module_no": 3901},
+  {"name": "board_qna", "description": "Q&A 게시판", "category": "Board", "page_type": "board_list.html", "variables": ["article_title", "article_writer", "article_date", "is_answered"], "module_no": 3882},
+
+  {"name": "banner_slide", "description": "메인 배너 슬라이드", "category": "Banner", "page_type": "index.html", "variables": ["banner_image", "banner_link", "banner_text"], "module_no": 3910},
+  {"name": "banner_fixed", "description": "고정 배너", "category": "Banner", "page_type": "all", "variables": ["banner_image", "banner_link"], "module_no": 3911},
+  {"name": "popup", "description": "팝업", "category": "Banner", "page_type": "index.html", "variables": ["popup_image", "popup_link"], "module_no": 3912},
+
+  {"name": "search_result", "description": "검색 결과", "category": "Search", "page_type": "search.html", "variables": ["search_keyword", "search_count", "image_medium", "product_name", "product_price"], "module_no": 3920},
+  {"name": "search_auto", "description": "자동완성 검색", "category": "Search", "page_type": "all", "variables": ["keyword_list"], "module_no": 3921},
+
+  {"name": "paging", "description": "페이징 네비게이션", "category": "Utility", "page_type": "list.html", "variables": ["page", "total_page", "first_page_link", "prev_page_link", "next_page_link", "last_page_link"], "module_no": 3930},
+
+  {"name": "mobile_Layout_Logo", "description": "모바일 로고", "category": "Mobile", "page_type": "all", "variables": ["mall_logo", "mall_name"], "module_no": 5869},
+  {"name": "mobile_Layout_SlidingMenu", "description": "모바일 슬라이딩 메뉴", "category": "Mobile", "page_type": "all", "variables": ["menu_items", "category_list"], "module_no": 5870},
+  {"name": "mobile_Layout_Main", "description": "모바일 메인 레이아웃", "category": "Mobile", "page_type": "index.html", "variables": ["banner_image", "product_list"], "module_no": 6103},
+  {"name": "mobile_Layout_Footer", "description": "모바일 푸터", "category": "Mobile", "page_type": "all", "variables": ["company_name", "phone"], "module_no": 5880},
+  {"name": "mobile_product_list", "description": "모바일 상품 목록", "category": "Mobile", "page_type": "list.html", "variables": ["image_medium", "product_name", "product_price"], "module_no": 5881},
+  {"name": "mobile_product_detail", "description": "모바일 상품 상세", "category": "Mobile", "page_type": "detail.html", "variables": ["big_img", "product_name", "product_price", "option_name"], "module_no": 5882}
 ]

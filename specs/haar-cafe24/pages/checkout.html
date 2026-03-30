@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HAAR Checkout</title>
+    <link rel="stylesheet" href="/web/upload/haar/fonts.css" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/checkout.css" />
+  </head>
+  <body class="page-checkout">
+    <div class="page-shell">
+      <!-- PARTIAL: ../partials/header-light.html -->
+      <header class="site-header is-light">
+        <div class="site-header__left">
+          <button class="menu-trigger" type="button" aria-label="Open menu" aria-controls="menu-overlay" aria-expanded="false">
+            <span></span>
+            <span></span>
+          </button>
+          <button class="icon-button" type="button" aria-label="Search">
+            <svg class="icon">
+              <use href="/web/upload/haar/icons/icons.svg#icon-search"></use>
+            </svg>
+          </button>
+        </div>
+      
+        <div class="site-header__center">
+          <a class="site-logo" href="index.html">HAAR&reg;</a>
+        </div>
+      
+        <div class="site-header__right site-header__right--icons">
+          <a class="icon-button" href="account.html" aria-label="Account">
+            <svg class="icon">
+              <use href="/web/upload/haar/icons/icons.svg#icon-user"></use>
+            </svg>
+          </a>
+          <a class="icon-button" href="wishlist.html" aria-label="Wishlist">
+            <svg class="icon">
+              <use href="/web/upload/haar/icons/icons.svg#icon-heart"></use>
+            </svg>
+          </a>
+          <a class="icon-button bag-button" href="cart.html" aria-label="Bag">
+            <svg class="icon">
+              <use href="/web/upload/haar/icons/icons.svg#icon-bag"></use>
+            </svg>
+            <span class="bag-count">2</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- PARTIAL: ../partials/menu-overlay.html -->
+      <nav class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="menu-top">
+          <div class="menu-left">
+            <button class="icon-button" type="button" aria-label="Close menu">
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-close"></use>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" aria-label="Search">
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-search"></use>
+              </svg>
+            </button>
+          </div>
+          <div class="menu-center">
+            <a class="menu-logo" href="index.html" data-menu-close>HAAR&reg;</a>
+          </div>
+          <div class="menu-right">
+            <a class="icon-button" href="account.html" aria-label="Account" data-menu-close>
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-user"></use>
+              </svg>
+            </a>
+            <a class="icon-button" href="wishlist.html" aria-label="Wishlist" data-menu-close>
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-heart"></use>
+              </svg>
+            </a>
+            <a class="icon-button" href="cart.html" aria-label="Bag" data-menu-close>
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-bag"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      
+        <div class="menu-body">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <a class="menu-button" href="collection.html" data-menu-close>
+                <svg class="icon icon-muted">
+                  <use href="/web/upload/haar/icons/icons.svg#icon-chevron-down"></use>
+                </svg>
+                FASHION ACCESSORIES
+              </a>
+            </li>
+            <li class="menu-item is-open">
+              <a class="menu-button" href="collection.html" data-menu-close>
+                <svg class="icon">
+                  <use href="/web/upload/haar/icons/icons.svg#icon-chevron-up"></use>
+                </svg>
+                JEWELRY
+              </a>
+              <div class="menu-sublist">
+                <a class="menu-subitem" href="collection.html" data-menu-close>FASHION JEWELRY</a>
+                <a class="menu-subitem" href="collection.html" data-menu-close>AMBUSH CLASSICS</a>
+              </div>
+            </li>
+            <li class="menu-item">
+              <a class="menu-button" href="collection.html" data-menu-close>
+                <svg class="icon icon-muted">
+                  <use href="/web/upload/haar/icons/icons.svg#icon-chevron-down"></use>
+                </svg>
+                COLLECTIONS
+              </a>
+            </li>
+          </ul>
+      
+          <div class="menu-secondary">
+            <a class="menu-secondary-link" href="wishlist.html" data-menu-close>WISHLIST</a>
+            <a class="menu-secondary-link" href="account.html" data-menu-close>MY ACCOUNT</a>
+          </div>
+        </div>
+      </nav>
+
+      <main class="checkout-main">
+        <div class="checkout-header" data-reveal data-reveal-delay="0">
+          <h2>CHECKOUT</h2>
+          <p>Step 1 of 4: Shipping Information</p>
+        </div>
+
+        <div class="checkout-layout" data-reveal data-reveal-delay="120">
+          <section class="checkout-forms">
+            <div class="checkout-section">
+              <h3>SHIPPING INFORMATION</h3>
+              <form class="form-grid">
+                <label>
+                  <span>EMAIL*</span>
+                  <input type="email" placeholder="your@email.com" />
+                </label>
+                <div class="two-col">
+                  <label>
+                    <span>FIRST NAME*</span>
+                    <input type="text" placeholder="First name" />
+                  </label>
+                  <label>
+                    <span>LAST NAME*</span>
+                    <input type="text" placeholder="Last name" />
+                  </label>
+                </div>
+                <label>
+                  <span>ADDRESS LINE 1*</span>
+                  <input type="text" placeholder="Street address" />
+                </label>
+                <label>
+                  <span>ADDRESS LINE 2</span>
+                  <input type="text" placeholder="Apartment, suite" />
+                </label>
+                <div class="two-col">
+                  <label>
+                    <span>CITY*</span>
+                    <input type="text" />
+                  </label>
+                  <label>
+                    <span>STATE*</span>
+                    <input type="text" />
+                  </label>
+                </div>
+                <div class="two-col">
+                  <label>
+                    <span>POSTCODE*</span>
+                    <input type="text" />
+                  </label>
+                  <label>
+                    <span>COUNTRY*</span>
+                    <select>
+                      <option>Korea, Republic of</option>
+                      <option>Japan</option>
+                      <option>United States</option>
+                      <option>United Kingdom</option>
+                    </select>
+                  </label>
+                </div>
+                <label>
+                  <span>PHONE*</span>
+                  <input type="tel" placeholder="09012345678" />
+                  <small>Example: 09012345678 (No hyphens. Single-byte)</small>
+                </label>
+                <button class="primary-button" type="button">CONTINUE TO PAYMENT</button>
+              </form>
+            </div>
+
+            <div class="checkout-section">
+              <h3>PAYMENT METHOD</h3>
+              <div class="payment-options">
+                <label><input type="radio" checked /> Credit Card</label>
+                <label><input type="radio" /> PayPal</label>
+                <label><input type="radio" /> Bank Transfer</label>
+              </div>
+              <div class="form-grid">
+                <label>
+                  <span>CARD NUMBER*</span>
+                  <input type="text" placeholder="1234 5678 9012 3456" />
+                </label>
+                <div class="two-col">
+                  <label>
+                    <span>EXPIRY DATE*</span>
+                    <input type="text" placeholder="MM/YY" />
+                  </label>
+                  <label>
+                    <span>CVV*</span>
+                    <input type="text" placeholder="123" />
+                  </label>
+                </div>
+                <label>
+                  <span>CARDHOLDER NAME*</span>
+                  <input type="text" />
+                </label>
+              </div>
+              <div class="button-row">
+                <button class="secondary-button" type="button">BACK</button>
+                <button class="primary-button" type="button">CONTINUE TO REVIEW</button>
+              </div>
+            </div>
+
+            <div class="checkout-section">
+              <h3>REVIEW YOUR ORDER</h3>
+              <div class="review-block">
+                <div class="review-head">
+                  <h4>SHIPPING ADDRESS</h4>
+                  <button type="button">EDIT</button>
+                </div>
+                <p>Jisoo Kim</p>
+                <p>123 Yeouido Street</p>
+                <p>Seoul, 10012</p>
+                <p>Korea, Republic of</p>
+                <p>010-1234-5678</p>
+              </div>
+              <div class="review-block">
+                <div class="review-head">
+                  <h4>PAYMENT METHOD</h4>
+                  <button type="button">EDIT</button>
+                </div>
+                <p>Credit Card ending in 3456</p>
+              </div>
+              <label class="terms">
+                <input type="checkbox" />
+                <span>
+                  I accept the <button type="button">terms and conditions</button> and
+                  <button type="button">privacy policy</button>
+                </span>
+              </label>
+              <div class="button-row">
+                <button class="secondary-button" type="button">BACK</button>
+                <button class="primary-button" type="button">PLACE ORDER</button>
+              </div>
+            </div>
+          </section>
+
+          <aside class="checkout-summary">
+            <div class="summary-card">
+              <h3>ORDER SUMMARY</h3>
+              <div class="summary-item">
+                <div class="summary-thumb"></div>
+                <div>
+                  <p class="summary-name">TEXTURED A CHAIN BRACELET</p>
+                  <p class="summary-meta">Size: 2 / Qty: 1</p>
+                  <p class="summary-price">¥99,000</p>
+                </div>
+              </div>
+              <div class="summary-item">
+                <div class="summary-thumb"></div>
+                <div>
+                  <p class="summary-name">CURB CHAIN BRACELET</p>
+                  <p class="summary-meta">Size: 1 / Qty: 1</p>
+                  <p class="summary-price">¥85,000</p>
+                </div>
+              </div>
+              <div class="summary-totals">
+                <div><span>Subtotal</span><strong>¥184,000</strong></div>
+                <div><span>Shipping</span><strong>¥5,000</strong></div>
+                <div class="total"><span>Total</span><strong>¥189,000</strong></div>
+              </div>
+              <div class="summary-payments">
+                <span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>PAYPAL</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <!-- PARTIAL: ../partials/footer-light.html -->
+      <footer class="site-footer is-light">
+        <div class="site-footer__top">
+          <div class="site-footer__links">
+            <button class="footer-link" type="button">TERMS &amp; CONDITIONS</button>
+            <button class="footer-link" type="button">LEGAL</button>
+            <button class="footer-link" type="button">PRIVACY POLICY</button>
+            <button class="footer-link" type="button">COOKIE</button>
+            <button class="footer-link" type="button">FAQS</button>
+          </div>
+          <div class="site-footer__meta">
+            <span class="footer-copy">HAAR &copy; 2025</span>
+            <button class="footer-link" type="button">ABOUT US</button>
+            <button class="footer-link" type="button">COLLECTION</button>
+            <button class="footer-link" type="button">NEWS</button>
+            <button class="footer-link" type="button">CONTACT US</button>
+            <button class="footer-link" type="button">STORE LOCATOR</button>
+            <div class="footer-social">
+              <button class="footer-link" type="button">INSTAGRAM</button>
+              <button class="footer-link" type="button">X</button>
+              <button class="footer-link" type="button">SPOTIFY</button>
+              <button class="footer-link" type="button">LINE</button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+      <script src="../js/ui.js"></script>
+  </body>
+</html>

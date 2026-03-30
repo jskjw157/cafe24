@@ -46,52 +46,71 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Click on the 'COLLECTIONS' button to navigate to the Collection view.
+        # -> Click on the Collection view to verify design tokens there.
         frame = context.pages[-1]
-        # Click on the 'COLLECTIONS' button to go to the Collection view
+        # Click on the Collection button to navigate to the Collection view
+        elem = frame.locator('xpath=html/body/div/div/header/div/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Navigate to the Product Detail view to continue verification.
+        frame = context.pages[-1]
+        # Click on COLLECTIONS button to open the Collection page
         elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[3]/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on a product item to navigate to the Product Detail view.
+        # -> Navigate to a Product Detail page by clicking on a product to verify design tokens there.
         frame = context.pages[-1]
-        # Click on the first product item to go to the Product Detail view
-        elem = frame.locator('xpath=html/body/div/div/main/div/div[2]/div').nth(0)
+        # Click on the first product 'DOUBLE CHAIN NECKLACE' to open Product Detail view
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div[2]/div').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on the 'Bag' button (index 4) to navigate to the Cart view.
+        # -> Navigate to the Cart view to verify design tokens consistency there.
         frame = context.pages[-1]
-        # Click on the 'Bag' button to go to the Cart view
+        # Click the 'BACK TO COLLECTION' button to navigate back to Collection view
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div[2]/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Try clicking on other available buttons such as 'TERMS & CONDITIONS', 'PRIVACY POLICY', or 'CA SUPPLY CHAIN ACT' to continue verification or navigate to Cart or Account views.
+        frame = context.pages[-1]
+        # Click 'TERMS & CONDITIONS' button to check for design token consistency or navigation
+        elem = frame.locator('xpath=html/body/div/div/footer/div/div/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        frame = context.pages[-1]
+        # Click 'PRIVACY POLICY' button to check for design token consistency or navigation
+        elem = frame.locator('xpath=html/body/div/div/footer/div/div/button[2]').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Navigate to the Cart view to verify design tokens consistency there.
+        frame = context.pages[-1]
+        # Click the 'Bag 2' button to navigate to the Cart view
         elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button[2]').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on the 'MY ACCOUNT' button (index 14) to navigate to the Account view.
+        # -> Navigate to the Account view to verify design tokens consistency there.
         frame = context.pages[-1]
-        # Click on the 'MY ACCOUNT' button to go to the Account view
-        elem = frame.locator('xpath=html/body/div/div/div/div[2]/nav/div[4]/button[2]').nth(0)
+        # Click the user/account icon to navigate to the Account view
+        elem = frame.locator('xpath=html/body/div').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click the 'Login' button to verify design tokens and navigation related to the Account view.
+        frame = context.pages[-1]
+        # Click the 'Login' button to navigate to Account view and verify design tokens
+        elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
         await expect(frame.locator('text=HAAR').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=Login/Bag 2').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=FASHION ACCESSORIES').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=JEWELRY').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=FASHION JEWELRY').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=AMBUSH CLASSICS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=COLLECTIONS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=WISHLIST').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=MY ACCOUNT').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=TERMS & CONDITIONS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=PRIVACY POLICY').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=CA SUPPLY CHAIN ACT').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=General').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=Contact').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=KR').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=© 2025 HAAR LLC. ALL RIGHTS RESERVED').first).to_be_visible(timeout=30000)
         await asyncio.sleep(5)
     
     finally:

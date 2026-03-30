@@ -5,341 +5,190 @@
     "description": "Cafe24 Admin API - 쇼핑몰 관리자용 API. OAuth 2.0 인증 필요.",
     "category": "Admin API",
     "parameters": [
-      {
-        "name": "mall_id",
-        "type": "string",
-        "required": true,
-        "description": "쇼핑몰 ID"
-      },
-      {
-        "name": "access_token",
-        "type": "string",
-        "required": true,
-        "description": "OAuth 액세스 토큰"
-      }
+      {"name": "mall_id", "type": "string", "required": true, "description": "쇼핑몰 ID"},
+      {"name": "access_token", "type": "string", "required": true, "description": "OAuth 액세스 토큰"}
     ],
-    "response": null,
-    "scopes": [
-      "mall.read_product",
-      "mall.write_product",
-      "mall.read_order",
-      "mall.write_order"
-    ]
+    "scopes": ["mall.read_product", "mall.write_product", "mall.read_order", "mall.write_order"]
   },
   {
     "endpoint": "/api/v2/front/{resource}",
     "method": "GET",
     "description": "Cafe24 Front API - 공개 정보 조회용 API. client_id만 필요.",
     "category": "Front API",
-    "parameters": [
-      {
-        "name": "client_id",
-        "type": "string",
-        "required": true,
-        "description": "앱 클라이언트 ID"
-      }
-    ],
-    "response": null,
+    "parameters": [{"name": "client_id", "type": "string", "required": true, "description": "앱 클라이언트 ID"}],
     "scopes": []
   },
-  {
-    "endpoint": "/api/v2/admin/products",
-    "method": "GET",
-    "description": "상품 목록 조회",
-    "category": "Products",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_product",
-      "mall.write_product"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/products/{product_no}",
-    "method": "GET",
-    "description": "상품 상세 조회",
-    "category": "Products",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_product",
-      "mall.write_product"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/products",
-    "method": "POST",
-    "description": "상품 등록",
-    "category": "Products",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_product",
-      "mall.write_product"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/products/{product_no}",
-    "method": "PUT",
-    "description": "상품 수정",
-    "category": "Products",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_product",
-      "mall.write_product"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/products/{product_no}",
-    "method": "DELETE",
-    "description": "상품 삭제",
-    "category": "Products",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_product",
-      "mall.write_product"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/products/count",
-    "method": "GET",
-    "description": "상품 수 조회",
-    "category": "Products",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_product",
-      "mall.write_product"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/orders",
-    "method": "GET",
-    "description": "주문 목록 조회",
-    "category": "Orders",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_order",
-      "mall.write_order"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/orders/{order_id}",
-    "method": "GET",
-    "description": "주문 상세 조회",
-    "category": "Orders",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_order",
-      "mall.write_order"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/orders/{order_id}",
-    "method": "PUT",
-    "description": "주문 상태 변경",
-    "category": "Orders",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_order",
-      "mall.write_order"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/orders/count",
-    "method": "GET",
-    "description": "주문 수 조회",
-    "category": "Orders",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_order",
-      "mall.write_order"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/customers",
-    "method": "GET",
-    "description": "회원 목록 조회",
-    "category": "Customers",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_customer",
-      "mall.write_customer"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/customers/{member_id}",
-    "method": "GET",
-    "description": "회원 상세 조회",
-    "category": "Customers",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_customer",
-      "mall.write_customer"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/customers/{member_id}/points",
-    "method": "GET",
-    "description": "회원 적립금 조회",
-    "category": "Customers",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_customer",
-      "mall.write_customer"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/categories",
-    "method": "GET",
-    "description": "카테고리 목록 조회",
-    "category": "Categories",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_category",
-      "mall.write_category"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/categories/{category_no}",
-    "method": "GET",
-    "description": "카테고리 상세 조회",
-    "category": "Categories",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_category",
-      "mall.write_category"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/categories",
-    "method": "POST",
-    "description": "카테고리 생성",
-    "category": "Categories",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_category",
-      "mall.write_category"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/coupons",
-    "method": "GET",
-    "description": "쿠폰 목록 조회",
-    "category": "Coupons",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_promotion",
-      "mall.write_promotion"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/coupons/{coupon_no}",
-    "method": "GET",
-    "description": "쿠폰 상세 조회",
-    "category": "Coupons",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_promotion",
-      "mall.write_promotion"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/coupons",
-    "method": "POST",
-    "description": "쿠폰 발행",
-    "category": "Coupons",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_promotion",
-      "mall.write_promotion"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/scripttags",
-    "method": "GET",
-    "description": "스크립트 태그 목록 조회",
-    "category": "Scripttags",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_application",
-      "mall.write_application"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/scripttags",
-    "method": "POST",
-    "description": "스크립트 태그 등록",
-    "category": "Scripttags",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_application",
-      "mall.write_application"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/scripttags/{script_no}",
-    "method": "DELETE",
-    "description": "스크립트 태그 삭제",
-    "category": "Scripttags",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_application",
-      "mall.write_application"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/webhooks",
-    "method": "GET",
-    "description": "웹훅 목록 조회",
-    "category": "Webhooks",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_application",
-      "mall.write_application"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/webhooks",
-    "method": "POST",
-    "description": "웹훅 등록",
-    "category": "Webhooks",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_application",
-      "mall.write_application"
-    ]
-  },
-  {
-    "endpoint": "/api/v2/admin/webhooks/{webhook_no}",
-    "method": "DELETE",
-    "description": "웹훅 삭제",
-    "category": "Webhooks",
-    "parameters": [],
-    "response": null,
-    "scopes": [
-      "mall.read_application",
-      "mall.write_application"
-    ]
-  }
+
+  {"endpoint": "/api/v2/admin/products", "method": "GET", "description": "상품 목록 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}", "method": "GET", "description": "상품 상세 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products", "method": "POST", "description": "상품 등록", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}", "method": "PUT", "description": "상품 수정", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}", "method": "DELETE", "description": "상품 삭제", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/count", "method": "GET", "description": "상품 수 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/variants", "method": "GET", "description": "상품 옵션/품목 목록 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/variants/{variant_code}", "method": "GET", "description": "상품 품목 상세 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/variants", "method": "POST", "description": "상품 품목 등록", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/variants/{variant_code}", "method": "PUT", "description": "상품 품목 수정", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/variants/{variant_code}", "method": "DELETE", "description": "상품 품목 삭제", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/options", "method": "GET", "description": "상품 옵션 목록 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/options", "method": "POST", "description": "상품 옵션 등록", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/images", "method": "GET", "description": "상품 이미지 목록 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/images", "method": "POST", "description": "상품 이미지 등록", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/images/{image_no}", "method": "DELETE", "description": "상품 이미지 삭제", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/hits", "method": "GET", "description": "상품 조회수 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/icons", "method": "GET", "description": "상품 아이콘 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/decorationimages", "method": "GET", "description": "상품 꾸미기 이미지 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/discountprice", "method": "GET", "description": "상품 할인가 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/memos", "method": "GET", "description": "상품 메모 목록 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/memos", "method": "POST", "description": "상품 메모 등록", "category": "Products", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/products/inventories", "method": "GET", "description": "상품 재고 목록 조회", "category": "Products", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/inventories", "method": "PUT", "description": "상품 재고 수정", "category": "Products", "scopes": ["mall.write_product"]},
+
+  {"endpoint": "/api/v2/admin/orders", "method": "GET", "description": "주문 목록 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}", "method": "GET", "description": "주문 상세 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}", "method": "PUT", "description": "주문 상태 변경", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/count", "method": "GET", "description": "주문 수 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/items", "method": "GET", "description": "주문 상품 목록 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/items/{order_item_code}", "method": "GET", "description": "주문 상품 상세 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/receivers", "method": "GET", "description": "주문 수령자 정보 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/receivers", "method": "PUT", "description": "주문 수령자 정보 수정", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/buyers", "method": "GET", "description": "주문자 정보 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/shipments", "method": "GET", "description": "주문 배송 정보 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/shipments", "method": "POST", "description": "주문 배송 등록", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/shipments", "method": "PUT", "description": "주문 배송 정보 수정", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/cancellation", "method": "POST", "description": "주문 취소 요청", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/cancellation", "method": "PUT", "description": "주문 취소 처리", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/return", "method": "POST", "description": "반품 요청", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/return", "method": "PUT", "description": "반품 처리", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/exchange", "method": "POST", "description": "교환 요청", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/exchange", "method": "PUT", "description": "교환 처리", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/refunds", "method": "GET", "description": "환불 정보 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/refunds", "method": "POST", "description": "환불 처리", "category": "Orders", "scopes": ["mall.write_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/memos", "method": "GET", "description": "주문 메모 조회", "category": "Orders", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/orders/{order_id}/memos", "method": "POST", "description": "주문 메모 등록", "category": "Orders", "scopes": ["mall.write_order"]},
+
+  {"endpoint": "/api/v2/admin/customers", "method": "GET", "description": "회원 목록 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}", "method": "GET", "description": "회원 상세 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers", "method": "POST", "description": "회원 등록", "category": "Customers", "scopes": ["mall.write_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}", "method": "PUT", "description": "회원 정보 수정", "category": "Customers", "scopes": ["mall.write_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}", "method": "DELETE", "description": "회원 삭제", "category": "Customers", "scopes": ["mall.write_customer"]},
+  {"endpoint": "/api/v2/admin/customers/count", "method": "GET", "description": "회원 수 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/points", "method": "GET", "description": "회원 적립금 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/points", "method": "POST", "description": "회원 적립금 지급", "category": "Customers", "scopes": ["mall.write_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/credits", "method": "GET", "description": "회원 예치금 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/credits", "method": "POST", "description": "회원 예치금 지급", "category": "Customers", "scopes": ["mall.write_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/coupons", "method": "GET", "description": "회원 쿠폰 목록 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/coupons", "method": "POST", "description": "회원에게 쿠폰 발급", "category": "Customers", "scopes": ["mall.write_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/addresses", "method": "GET", "description": "회원 배송지 목록 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/memos", "method": "GET", "description": "회원 메모 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers/{member_id}/memos", "method": "POST", "description": "회원 메모 등록", "category": "Customers", "scopes": ["mall.write_customer"]},
+  {"endpoint": "/api/v2/admin/customers/grades", "method": "GET", "description": "회원 등급 목록 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+  {"endpoint": "/api/v2/admin/customers/groups", "method": "GET", "description": "회원 그룹 목록 조회", "category": "Customers", "scopes": ["mall.read_customer"]},
+
+  {"endpoint": "/api/v2/admin/categories", "method": "GET", "description": "카테고리 목록 조회", "category": "Categories", "scopes": ["mall.read_category"]},
+  {"endpoint": "/api/v2/admin/categories/{category_no}", "method": "GET", "description": "카테고리 상세 조회", "category": "Categories", "scopes": ["mall.read_category"]},
+  {"endpoint": "/api/v2/admin/categories", "method": "POST", "description": "카테고리 생성", "category": "Categories", "scopes": ["mall.write_category"]},
+  {"endpoint": "/api/v2/admin/categories/{category_no}", "method": "PUT", "description": "카테고리 수정", "category": "Categories", "scopes": ["mall.write_category"]},
+  {"endpoint": "/api/v2/admin/categories/{category_no}", "method": "DELETE", "description": "카테고리 삭제", "category": "Categories", "scopes": ["mall.write_category"]},
+  {"endpoint": "/api/v2/admin/categories/count", "method": "GET", "description": "카테고리 수 조회", "category": "Categories", "scopes": ["mall.read_category"]},
+  {"endpoint": "/api/v2/admin/categories/{category_no}/products", "method": "GET", "description": "카테고리별 상품 목록 조회", "category": "Categories", "scopes": ["mall.read_category"]},
+
+  {"endpoint": "/api/v2/admin/coupons", "method": "GET", "description": "쿠폰 목록 조회", "category": "Coupons", "scopes": ["mall.read_promotion"]},
+  {"endpoint": "/api/v2/admin/coupons/{coupon_no}", "method": "GET", "description": "쿠폰 상세 조회", "category": "Coupons", "scopes": ["mall.read_promotion"]},
+  {"endpoint": "/api/v2/admin/coupons", "method": "POST", "description": "쿠폰 발행", "category": "Coupons", "scopes": ["mall.write_promotion"]},
+  {"endpoint": "/api/v2/admin/coupons/{coupon_no}", "method": "PUT", "description": "쿠폰 수정", "category": "Coupons", "scopes": ["mall.write_promotion"]},
+  {"endpoint": "/api/v2/admin/coupons/{coupon_no}", "method": "DELETE", "description": "쿠폰 삭제", "category": "Coupons", "scopes": ["mall.write_promotion"]},
+  {"endpoint": "/api/v2/admin/coupons/count", "method": "GET", "description": "쿠폰 수 조회", "category": "Coupons", "scopes": ["mall.read_promotion"]},
+  {"endpoint": "/api/v2/admin/coupons/{coupon_no}/issue", "method": "POST", "description": "쿠폰 일괄 발급", "category": "Coupons", "scopes": ["mall.write_promotion"]},
+
+  {"endpoint": "/api/v2/admin/brands", "method": "GET", "description": "브랜드 목록 조회", "category": "Brands", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/brands/{brand_code}", "method": "GET", "description": "브랜드 상세 조회", "category": "Brands", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/brands", "method": "POST", "description": "브랜드 등록", "category": "Brands", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/brands/{brand_code}", "method": "PUT", "description": "브랜드 수정", "category": "Brands", "scopes": ["mall.write_product"]},
+  {"endpoint": "/api/v2/admin/brands/{brand_code}", "method": "DELETE", "description": "브랜드 삭제", "category": "Brands", "scopes": ["mall.write_product"]},
+
+  {"endpoint": "/api/v2/admin/manufacturers", "method": "GET", "description": "제조사 목록 조회", "category": "Manufacturers", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/manufacturers/{manufacturer_code}", "method": "GET", "description": "제조사 상세 조회", "category": "Manufacturers", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/manufacturers", "method": "POST", "description": "제조사 등록", "category": "Manufacturers", "scopes": ["mall.write_product"]},
+
+  {"endpoint": "/api/v2/admin/suppliers", "method": "GET", "description": "공급사 목록 조회", "category": "Suppliers", "scopes": ["mall.read_supply"]},
+  {"endpoint": "/api/v2/admin/suppliers/{supplier_code}", "method": "GET", "description": "공급사 상세 조회", "category": "Suppliers", "scopes": ["mall.read_supply"]},
+  {"endpoint": "/api/v2/admin/suppliers", "method": "POST", "description": "공급사 등록", "category": "Suppliers", "scopes": ["mall.write_supply"]},
+
+  {"endpoint": "/api/v2/admin/shipping", "method": "GET", "description": "배송 설정 조회", "category": "Shipping", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/shipping/carriers", "method": "GET", "description": "택배사 목록 조회", "category": "Shipping", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/shipping/calculate", "method": "POST", "description": "배송비 계산", "category": "Shipping", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/shipping/origin", "method": "GET", "description": "출고지 정보 조회", "category": "Shipping", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/shipping/return", "method": "GET", "description": "반품지 정보 조회", "category": "Shipping", "scopes": ["mall.read_order"]},
+
+  {"endpoint": "/api/v2/admin/payments", "method": "GET", "description": "결제 목록 조회", "category": "Payments", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/payments/{payment_no}", "method": "GET", "description": "결제 상세 조회", "category": "Payments", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/payments/methods", "method": "GET", "description": "결제 수단 목록 조회", "category": "Payments", "scopes": ["mall.read_order"]},
+
+  {"endpoint": "/api/v2/admin/boards", "method": "GET", "description": "게시판 목록 조회", "category": "Boards", "scopes": ["mall.read_community"]},
+  {"endpoint": "/api/v2/admin/boards/{board_no}", "method": "GET", "description": "게시판 상세 조회", "category": "Boards", "scopes": ["mall.read_community"]},
+  {"endpoint": "/api/v2/admin/boards/{board_no}/articles", "method": "GET", "description": "게시글 목록 조회", "category": "Boards", "scopes": ["mall.read_community"]},
+  {"endpoint": "/api/v2/admin/boards/{board_no}/articles/{article_no}", "method": "GET", "description": "게시글 상세 조회", "category": "Boards", "scopes": ["mall.read_community"]},
+  {"endpoint": "/api/v2/admin/boards/{board_no}/articles", "method": "POST", "description": "게시글 등록", "category": "Boards", "scopes": ["mall.write_community"]},
+  {"endpoint": "/api/v2/admin/boards/{board_no}/articles/{article_no}", "method": "PUT", "description": "게시글 수정", "category": "Boards", "scopes": ["mall.write_community"]},
+  {"endpoint": "/api/v2/admin/boards/{board_no}/articles/{article_no}", "method": "DELETE", "description": "게시글 삭제", "category": "Boards", "scopes": ["mall.write_community"]},
+  {"endpoint": "/api/v2/admin/boards/{board_no}/articles/{article_no}/comments", "method": "GET", "description": "댓글 목록 조회", "category": "Boards", "scopes": ["mall.read_community"]},
+  {"endpoint": "/api/v2/admin/boards/{board_no}/articles/{article_no}/comments", "method": "POST", "description": "댓글 등록", "category": "Boards", "scopes": ["mall.write_community"]},
+
+  {"endpoint": "/api/v2/admin/reviews", "method": "GET", "description": "리뷰 목록 조회", "category": "Reviews", "scopes": ["mall.read_community"]},
+  {"endpoint": "/api/v2/admin/reviews/{review_no}", "method": "GET", "description": "리뷰 상세 조회", "category": "Reviews", "scopes": ["mall.read_community"]},
+  {"endpoint": "/api/v2/admin/reviews/{review_no}", "method": "DELETE", "description": "리뷰 삭제", "category": "Reviews", "scopes": ["mall.write_community"]},
+  {"endpoint": "/api/v2/admin/reviews/{review_no}/reply", "method": "POST", "description": "리뷰 답변 등록", "category": "Reviews", "scopes": ["mall.write_community"]},
+  {"endpoint": "/api/v2/admin/products/{product_no}/reviews", "method": "GET", "description": "상품별 리뷰 목록 조회", "category": "Reviews", "scopes": ["mall.read_community"]},
+
+  {"endpoint": "/api/v2/admin/store", "method": "GET", "description": "쇼핑몰 기본 정보 조회", "category": "Store", "scopes": ["mall.read_store"]},
+  {"endpoint": "/api/v2/admin/store", "method": "PUT", "description": "쇼핑몰 기본 정보 수정", "category": "Store", "scopes": ["mall.write_store"]},
+  {"endpoint": "/api/v2/admin/store/timezone", "method": "GET", "description": "쇼핑몰 타임존 조회", "category": "Store", "scopes": ["mall.read_store"]},
+  {"endpoint": "/api/v2/admin/store/currency", "method": "GET", "description": "쇼핑몰 통화 설정 조회", "category": "Store", "scopes": ["mall.read_store"]},
+
+  {"endpoint": "/api/v2/admin/themes", "method": "GET", "description": "테마 목록 조회", "category": "Themes", "scopes": ["mall.read_design"]},
+  {"endpoint": "/api/v2/admin/themes/{theme_no}", "method": "GET", "description": "테마 상세 조회", "category": "Themes", "scopes": ["mall.read_design"]},
+  {"endpoint": "/api/v2/admin/themes/{theme_no}/skins", "method": "GET", "description": "스킨 목록 조회", "category": "Themes", "scopes": ["mall.read_design"]},
+
+  {"endpoint": "/api/v2/admin/promotions", "method": "GET", "description": "프로모션 목록 조회", "category": "Promotions", "scopes": ["mall.read_promotion"]},
+  {"endpoint": "/api/v2/admin/promotions/{promotion_no}", "method": "GET", "description": "프로모션 상세 조회", "category": "Promotions", "scopes": ["mall.read_promotion"]},
+  {"endpoint": "/api/v2/admin/promotions", "method": "POST", "description": "프로모션 생성", "category": "Promotions", "scopes": ["mall.write_promotion"]},
+  {"endpoint": "/api/v2/admin/promotions/bundlediscounts", "method": "GET", "description": "묶음 할인 목록 조회", "category": "Promotions", "scopes": ["mall.read_promotion"]},
+  {"endpoint": "/api/v2/admin/promotions/gifts", "method": "GET", "description": "사은품 목록 조회", "category": "Promotions", "scopes": ["mall.read_promotion"]},
+
+  {"endpoint": "/api/v2/admin/scripttags", "method": "GET", "description": "스크립트 태그 목록 조회", "category": "Scripttags", "scopes": ["mall.read_application"]},
+  {"endpoint": "/api/v2/admin/scripttags", "method": "POST", "description": "스크립트 태그 등록", "category": "Scripttags", "scopes": ["mall.write_application"]},
+  {"endpoint": "/api/v2/admin/scripttags/{script_no}", "method": "GET", "description": "스크립트 태그 상세 조회", "category": "Scripttags", "scopes": ["mall.read_application"]},
+  {"endpoint": "/api/v2/admin/scripttags/{script_no}", "method": "PUT", "description": "스크립트 태그 수정", "category": "Scripttags", "scopes": ["mall.write_application"]},
+  {"endpoint": "/api/v2/admin/scripttags/{script_no}", "method": "DELETE", "description": "스크립트 태그 삭제", "category": "Scripttags", "scopes": ["mall.write_application"]},
+  {"endpoint": "/api/v2/admin/scripttags/count", "method": "GET", "description": "스크립트 태그 수 조회", "category": "Scripttags", "scopes": ["mall.read_application"]},
+
+  {"endpoint": "/api/v2/admin/webhooks", "method": "GET", "description": "웹훅 목록 조회", "category": "Webhooks", "scopes": ["mall.read_application"]},
+  {"endpoint": "/api/v2/admin/webhooks", "method": "POST", "description": "웹훅 등록", "category": "Webhooks", "scopes": ["mall.write_application"]},
+  {"endpoint": "/api/v2/admin/webhooks/{webhook_no}", "method": "GET", "description": "웹훅 상세 조회", "category": "Webhooks", "scopes": ["mall.read_application"]},
+  {"endpoint": "/api/v2/admin/webhooks/{webhook_no}", "method": "PUT", "description": "웹훅 수정", "category": "Webhooks", "scopes": ["mall.write_application"]},
+  {"endpoint": "/api/v2/admin/webhooks/{webhook_no}", "method": "DELETE", "description": "웹훅 삭제", "category": "Webhooks", "scopes": ["mall.write_application"]},
+
+  {"endpoint": "/api/v2/admin/translations", "method": "GET", "description": "번역 목록 조회", "category": "Translations", "scopes": ["mall.read_store"]},
+  {"endpoint": "/api/v2/admin/translations/{translation_no}", "method": "PUT", "description": "번역 수정", "category": "Translations", "scopes": ["mall.write_store"]},
+
+  {"endpoint": "/api/v2/admin/reports/sales", "method": "GET", "description": "매출 리포트 조회", "category": "Reports", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/reports/orders", "method": "GET", "description": "주문 리포트 조회", "category": "Reports", "scopes": ["mall.read_order"]},
+  {"endpoint": "/api/v2/admin/reports/products", "method": "GET", "description": "상품 리포트 조회", "category": "Reports", "scopes": ["mall.read_product"]},
+  {"endpoint": "/api/v2/admin/reports/customers", "method": "GET", "description": "회원 리포트 조회", "category": "Reports", "scopes": ["mall.read_customer"]},
+
+  {"endpoint": "/api/v2/front/products", "method": "GET", "description": "상품 목록 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/products/{product_no}", "method": "GET", "description": "상품 상세 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/products/{product_no}/variants", "method": "GET", "description": "상품 품목 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/products/count", "method": "GET", "description": "상품 수 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/categories", "method": "GET", "description": "카테고리 목록 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/categories/{category_no}", "method": "GET", "description": "카테고리 상세 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/carts", "method": "GET", "description": "장바구니 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/carts", "method": "POST", "description": "장바구니 추가 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/carts/{cart_no}", "method": "PUT", "description": "장바구니 수정 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/carts/{cart_no}", "method": "DELETE", "description": "장바구니 삭제 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/carts/count", "method": "GET", "description": "장바구니 상품 수 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/wishlists", "method": "GET", "description": "위시리스트 조회 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/wishlists", "method": "POST", "description": "위시리스트 추가 (Front)", "category": "Front API", "scopes": []},
+  {"endpoint": "/api/v2/front/me", "method": "GET", "description": "내 정보 조회 (Front)", "category": "Front API", "scopes": []}
 ]

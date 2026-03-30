@@ -9,10 +9,10 @@
     "projectName": "haar",
     "projectPath": "/Users/ohchaeeun/source/cafe24/haar",
     "testIds": [],
-    "additionalInstruction": "",
+    "additionalInstruction": "Re-run all tests with updated code after server restart on port 3000. Focus on verifying: 1) Menu close functionality, 2) Checkout button navigation, 3) Login state persistence with localStorage.",
     "envs": {
       "API_KEY": "sk-user-WjSxWRcI87_o-4aZqsZnP8cb7YU7m74sHdFWmrPUhF1BOBMfSJr0ecskefKMwSdHvrQ5GEXOb2c8-pzWRXEvZm7YpxCg3kHHZNLhqPG19exgptLJPlB49tQARp3wb6d_L8U"
     }
   },
-  "proxy": "http://c9a2a223-31c2-4e88-92d6-7bcc2ae3bbb3:WR5wLbufrVpJUDZhFS2lBfONJpeI8398@tun.testsprite.com:8080"
+  "proxy": "http://2afc149c-f4b8-4cc0-820d-bba4ea1e9d6c:jzemIdlHszsmWcd5qMMi8UYkFQFnbGsF@tun.testsprite.com:8080"
 }

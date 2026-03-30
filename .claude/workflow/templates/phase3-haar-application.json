@@ -1,0 +1,149 @@
+{
+  "id": "phase3-haar-application",
+  "name": "Phase 3: HAAR 디자인을 Cafe24 skin5에 적용",
+  "description": "haar React 앱의 디자인을 Cafe24 skin5 템플릿에 적용하는 전체 워크플로우",
+  "version": "1.0.0",
+  "phases": [
+    {
+      "id": "validation-initial",
+      "name": "초기 검증",
+      "agent": "cafe24-skin-validator",
+      "model": "sonnet",
+      "description": "현재 skin5 상태를 검증하고 HAAR 디자인 적용 전 기준선 설정",
+      "inputs": [],
+      "outputs": [
+        "validation_report",
+        "baseline_metrics",
+        "critical_issues"
+      ],
+      "prompt": "Validate current Cafe24 skin5 templates before HAAR design application. Check:\n1. All Cafe24 replacement codes are intact\n2. Module attributes are preserved\n3. Import statements are correct\n4. CSS file structure\n\nProvide baseline metrics for comparison after HAAR application.",
+      "estimatedTime": "5 min",
+      "skipCondition": null
+    },
+    {
+      "id": "html-audit",
+      "name": "HTML 템플릿 감사",
+      "agent": "cafe24-html-auditor",
+      "model": "sonnet",
+      "description": "각 템플릿의 HTML 구조를 상세 분석하고 HAAR 클래스 적용 가능성 확인",
+      "inputs": [
+        "validation_report"
+      ],
+      "outputs": [
+        "html_structure_map",
+        "class_application_plan",
+        "compatibility_issues"
+      ],
+      "prompt": "Perform detailed HTML audit of Cafe24 templates:\n- header.html\n- footer.html\n- product/list.html\n- product/list_product.html\n- product/detail.html\n- order/basket.html\n\nFor each file:\n1. Document HTML structure\n2. Identify where HAAR classes should be applied\n3. Flag any Cafe24 replacement code conflicts\n4. Provide specific line numbers for modifications",
+      "estimatedTime": "10 min",
+      "skipCondition": null
+    },
+    {
+      "id": "css-creation",
+      "name": "HAAR CSS 파일 생성",
+      "agent": "frontend-design-expert",
+      "model": "sonnet",
+      "description": "haar React 컴포넌트를 참조하여 Cafe24용 HAAR CSS 파일 생성",
+      "inputs": [
+        "html_structure_map"
+      ],
+      "outputs": [
+        "haar-header.css",
+        "haar-footer.css",
+        "haar-collection.css",
+        "haar-product-detail.css",
+        "haar-cart.css",
+        "haar-theme.css"
+      ],
+      "prompt": "Create HAAR design system CSS files for Cafe24 templates based on:\n\nReference: /Users/ohchaeeun/source/cafe24/haar/components/*.tsx\nTarget: /Users/ohchaeeun/source/cafe24/skin5/layout/basic/css/\n\nCreate CSS files:\n1. haar-theme.css - Design tokens, buttons, inputs, utilities\n2. haar-header.css - Header layout and navigation\n3. haar-footer.css - Footer and mobile bottom nav\n4. haar-collection.css - Product grid and filters\n5. haar-product-detail.css - Product detail page\n6. haar-cart.css - Shopping cart\n\nEnsure all CSS:\n- Uses CSS variables from common.css\n- Matches actual HTML structure from html_structure_map\n- Implements grayscale image effects\n- Has responsive breakpoints (375px, 768px, 1440px)",
+      "estimatedTime": "20 min",
+      "skipCondition": null
+    },
+    {
+      "id": "css-selector-fix",
+      "name": "CSS 선택자 수정",
+      "agent": "haar-css-fixer",
+      "model": "sonnet",
+      "description": "생성된 CSS의 선택자를 실제 HTML 구조와 매칭되도록 수정",
+      "inputs": [
+        "html_structure_map",
+        "haar-*.css files"
+      ],
+      "outputs": [
+        "fixed_css_files",
+        "selector_fix_report"
+      ],
+      "prompt": "Fix CSS selector mismatches in HAAR CSS files.\n\nRead actual HTML structure from:\n- skin5/layout/basic/header.html\n- skin5/layout/basic/footer.html\n- skin5/product/list.html\n- skin5/product/list_product.html\n- skin5/product/detail.html\n- skin5/order/basket.html\n\nUpdate selectors in:\n- haar-header.css\n- haar-footer.css\n- haar-collection.css\n- haar-product-detail.css\n- haar-cart.css\n- haar-theme.css\n\nEnsure selectors:\n1. Match actual DOM structure\n2. Have correct specificity to override Cafe24 defaults\n3. Don't rely on classes that don't exist\n4. Work with Cafe24's module system",
+      "estimatedTime": "15 min",
+      "skipCondition": null
+    },
+    {
+      "id": "html-modification",
+      "name": "HTML 템플릿 수정",
+      "agent": "cafe24-skin-expert",
+      "model": "sonnet",
+      "description": "HTML 템플릿에 HAAR CSS 로드 및 클래스 적용",
+      "inputs": [
+        "class_application_plan",
+        "fixed_css_files"
+      ],
+      "outputs": [
+        "modified_templates",
+        "modification_report"
+      ],
+      "prompt": "Apply HAAR design to Cafe24 HTML templates:\n\n1. Add CSS imports:\n   - <!--@css(/layout/basic/css/haar-theme.css)--> to layout.html\n   - <!--@css(/layout/basic/css/haar-header.css)--> to header.html\n   - <!--@css(/layout/basic/css/haar-footer.css)--> to footer.html\n   - <!--@css(/layout/basic/css/haar-collection.css)--> to product/list.html\n   - <!--@css(/layout/basic/css/haar-product-detail.css)--> to product/detail.html\n   - <!--@css(/layout/basic/css/haar-cart.css)--> to order/basket.html\n\n2. Apply HAAR classes according to class_application_plan\n\n3. Simplify HTML structure where needed (remove BEM wrappers)\n\n4. CRITICAL: Preserve ALL Cafe24 replacement codes and module attributes\n\n5. Hide elements that conflict with minimalist design using style=\"display:none\"",
+      "estimatedTime": "20 min",
+      "skipCondition": null
+    },
+    {
+      "id": "validation-final",
+      "name": "최종 검증",
+      "agent": "cafe24-skin-validator",
+      "model": "sonnet",
+      "description": "HAAR 디자인 적용 후 전체 시스템 검증",
+      "inputs": [
+        "modified_templates",
+        "fixed_css_files",
+        "baseline_metrics"
+      ],
+      "outputs": [
+        "final_validation_report",
+        "comparison_metrics",
+        "deployment_checklist"
+      ],
+      "prompt": "Validate completed HAAR design application:\n\n1. Compare against baseline_metrics from initial validation\n2. Verify ALL Cafe24 replacement codes still intact\n3. Check CSS selectors match HTML structure\n4. Verify responsive design (375px, 768px, 1440px)\n5. Confirm HAAR design elements:\n   - Grayscale images (100% -> 0% on hover)\n   - Gothic typography\n   - Black/white/gray palette\n   - Minimal buttons\n   - Grid layouts\n\n6. Generate deployment checklist for Cafe24 upload\n\nProvide:\n- Side-by-side comparison with baseline\n- List of all modified files\n- Confirmation of 0 critical issues\n- Ready-for-deployment status",
+      "estimatedTime": "10 min",
+      "skipCondition": null
+    }
+  ],
+  "checkpoints": [
+    {
+      "afterPhase": "html-audit",
+      "type": "user_approval",
+      "message": "HTML audit completed. Review html_structure_map before proceeding to CSS creation?"
+    },
+    {
+      "afterPhase": "css-selector-fix",
+      "type": "user_approval",
+      "message": "CSS files created and fixed. Review selector_fix_report before applying to HTML?"
+    }
+  ],
+  "rollback": {
+    "enabled": true,
+    "strategy": "git",
+    "command": "git checkout -- skin5/"
+  },
+  "estimatedTotalTime": "80 min",
+  "estimatedCost": {
+    "opus": 0,
+    "sonnet": 6,
+    "haiku": 0,
+    "total": "$6 USD"
+  },
+  "tags": [
+    "cafe24",
+    "design-system",
+    "frontend",
+    "phase3"
+  ]
+}

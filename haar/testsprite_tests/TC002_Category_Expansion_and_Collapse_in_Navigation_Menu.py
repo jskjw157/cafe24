@@ -46,33 +46,82 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Open the navigation menu by clicking the menu button if needed, then click on the 'Jewelry' category to expand it.
+        # -> Open the navigation menu by clicking the menu button.
         frame = context.pages[-1]
-        # Click the button to open the navigation menu if it is a menu toggle button.
+        # Click the menu button to open the navigation slide-out menu
         elem = frame.locator('xpath=html/body/div/div/header/div/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on the 'Jewelry' category to collapse it and verify subcategories are hidden.
+        # -> Click on the 'Jewelry' category to expand it.
         frame = context.pages[-1]
-        # Click on the 'Jewelry' category to collapse it.
+        # Click on the 'Jewelry' category to expand
         elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[2]/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on the 'Accessories' category to expand it and verify subcategories are displayed.
+        # -> Click on the 'Accessories' category to expand it.
         frame = context.pages[-1]
-        # Click on the 'Accessories' category to expand it.
+        # Click on the 'Accessories' category to expand
         elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Locate and click the menu button to open the navigation slide-out menu.
+        frame = context.pages[-1]
+        # Click the menu button to open the navigation slide-out menu
+        elem = frame.locator('xpath=html/body/div/div/header/div/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click on the 'Jewelry' category to collapse it.
+        frame = context.pages[-1]
+        # Click on the 'Jewelry' category to collapse it
+        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[2]/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click the menu button to open the navigation slide-out menu again.
+        frame = context.pages[-1]
+        # Click the menu button to open the navigation slide-out menu
+        elem = frame.locator('xpath=html/body/div/div/header/div/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click on the 'Collections' category to expand it.
+        frame = context.pages[-1]
+        # Click on the 'Collections' category to expand
+        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[3]/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click the menu button to open the navigation slide-out menu.
+        frame = context.pages[-1]
+        # Click the menu button to open the navigation slide-out menu
+        elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Try clicking the button with index 1 labeled 'HAAR' to see if it opens the navigation menu or reveals expandable categories.
+        frame = context.pages[-1]
+        # Click the 'HAAR' button to attempt to open the navigation menu or reveal expandable categories
+        elem = frame.locator('xpath=html/body/div/div/header/div/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click on the 'Jewelry' category to collapse it.
+        frame = context.pages[-1]
+        # Click on the 'Jewelry' category to collapse it
+        elem = frame.locator('xpath=html/body/div/div/footer/div/div/button[3]').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Expand Jewelry Category Now').first).to_be_visible(timeout=1000)
+            await expect(frame.locator('text=Expand Jewelry Category').first).to_be_visible(timeout=1000)
         except AssertionError:
-            raise AssertionError("Test case failed: The expandable categories (Jewelry, Accessories, Collections) in the slide-out menu did not expand and collapse correctly with smooth transitions as per the test plan.")
+            raise AssertionError("Test plan execution failed: The expandable categories (Jewelry, Accessories, Collections) did not expand or collapse correctly with smooth transitions as expected.")
         await asyncio.sleep(5)
     
     finally:

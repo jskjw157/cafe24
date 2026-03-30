@@ -19,6 +19,8 @@ import AccountView from './components/AccountView';
 import CollectionView from './components/CollectionView';
 import ProductDetailView from './components/ProductDetailView';
 import CartView from './components/CartView';
+import WishlistView from './components/WishlistView';
+import CheckoutView from './components/CheckoutView';
 
 const App: React.FC = () => {
   const [view, setView] = useState<ViewState>(ViewState.HOME);
@@ -45,7 +47,7 @@ const App: React.FC = () => {
     { id: 'COLLECTIONS', label: 'COLLECTIONS', subItems: [] },
   ];
 
-  const isLightView = view === ViewState.ACCOUNT || view === ViewState.COLLECTION || view === ViewState.PRODUCT_DETAIL || view === ViewState.CART;
+  const isLightView = view === ViewState.ACCOUNT || view === ViewState.COLLECTION || view === ViewState.PRODUCT_DETAIL || view === ViewState.CART || view === ViewState.CHECKOUT || view === ViewState.WISHLIST;
 
   const handleProductClick = (productId: number) => {
     setSelectedProductId(productId);
@@ -110,7 +112,7 @@ const App: React.FC = () => {
             {isLightView ? (
               <>
                 <UserIcon onClick={() => navigateTo(ViewState.ACCOUNT)} className="w-4 h-4 cursor-pointer opacity-90 hover:opacity-100 transition-opacity" />
-                <HeartIcon className="w-4 h-4 cursor-pointer opacity-90 hover:opacity-100 transition-opacity" />
+                <HeartIcon onClick={() => navigateTo(ViewState.WISHLIST)} className="w-4 h-4 cursor-pointer opacity-90 hover:opacity-100 transition-opacity" />
                 <div className="relative">
                   <BagIcon onClick={handleGoToCart} className="w-4 h-4 cursor-pointer opacity-90 hover:opacity-100 transition-opacity" />
                   {cartItemCount > 0 && (
@@ -151,8 +153,8 @@ const App: React.FC = () => {
               <AmbushStyleLogo className="absolute left-1/2 -translate-x-1/2" />
               <div className="flex items-center gap-5">
                 <button onClick={() => navigateTo(ViewState.ACCOUNT)} className="hover:opacity-50 transition-opacity"><UserIcon className="w-5 h-5" /></button>
-                <button className="hover:opacity-50 transition-opacity"><HeartIcon className="w-5 h-5" /></button>
-                <button className="hover:opacity-50 transition-opacity"><BagIcon className="w-5 h-5" /></button>
+                <button onClick={() => navigateTo(ViewState.WISHLIST)} className="hover:opacity-50 transition-opacity"><HeartIcon className="w-5 h-5" /></button>
+                <button onClick={handleGoToCart} className="hover:opacity-50 transition-opacity"><BagIcon className="w-5 h-5" /></button>
               </div>
             </div>
 
@@ -210,7 +212,7 @@ const App: React.FC = () => {
                   </motion.div>
                 ))}
                 <div className="flex flex-col gap-5 mt-8">
-                  <button className="text-sm font-bold tracking-[0.12em] uppercase hover:opacity-50 text-left">WISHLIST</button>
+                  <button onClick={() => navigateTo(ViewState.WISHLIST)} className="text-sm font-bold tracking-[0.12em] uppercase hover:opacity-50 text-left">WISHLIST</button>
                   <button onClick={() => navigateTo(ViewState.ACCOUNT)} className="text-sm font-bold tracking-[0.12em] uppercase hover:opacity-50 text-left">MY ACCOUNT</button>
                 </div>
               </nav>
@@ -282,7 +284,43 @@ const App: React.FC = () => {
             >
               <CartView
                 onContinueShopping={() => navigateTo(ViewState.COLLECTION)}
-                onCheckout={() => alert('Checkout functionality coming soon!')}
+                onCheckout={() => navigateTo(ViewState.CHECKOUT)}
+              />
+            </motion.div>
+          )}
+          {view === ViewState.CHECKOUT && (
+            <motion.div
+              key="checkout"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+              className="w-full"
+            >
+              <CheckoutView
+                onComplete={(orderId) => {
+                  console.log('Order completed:', orderId);
+                  navigateTo(ViewState.HOME);
+                }}
+                onCancel={() => navigateTo(ViewState.COLLECTION)}
+              />
+            </motion.div>
+          )}
+          {view === ViewState.WISHLIST && (
+            <motion.div
+              key="wishlist"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+              className="w-full pt-24 min-h-screen"
+            >
+              <WishlistView
+                onProductClick={(id) => {
+                  setSelectedProductId(id);
+                  navigateTo(ViewState.PRODUCT_DETAIL);
+                }}
+                onNavigate={navigateTo}
               />
             </motion.div>
           )}

@@ -1,0 +1,355 @@
+@charset "utf-8";
+
+/* ============================================================
+   HAAR Header Styles
+   ============================================================ */
+
+/* Header Container */
+.haar-header {
+  border-bottom: 1px solid var(--gray-100);
+  background-color: var(--color-white);
+}
+
+/* Hide Top Area (Shopping Info, Multi-language) */
+.haar-header .toparea {
+  display: none !important;
+}
+
+/* Top Navigation Box */
+.haar-header .top_nav_box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  position: relative;
+}
+
+/* Logo (Center) */
+.haar-header .top_logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.haar-header .top_logo a {
+  display: block;
+  color: var(--color-black);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+}
+
+.haar-header .top_logo a:hover {
+  opacity: 0.5;
+}
+
+/* HAAR Logo Text */
+.haar-header .top_logo .haar-logo-text {
+  font-family: var(--font-gothic);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+/* Fallback Image Logo */
+.haar-header .top_logo img {
+  max-height: 32px;
+  width: auto;
+}
+
+/* Navigation Toggle (Left) */
+.haar-header .top_nav {
+  z-index: 1;
+}
+
+.haar-header .top_nav a.eNavFold {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  transition: opacity var(--transition-normal);
+}
+
+.haar-header .top_nav a.eNavFold:hover {
+  opacity: 0.5;
+}
+
+.haar-header .top_nav .icon.icoNav {
+  width: 20px;
+  height: 20px;
+}
+
+/* Category Menu (Hide by default, shown by JavaScript) */
+.haar-header .top_category {
+  display: none;
+}
+
+/* My Page Icons (Right) */
+.haar-header .top_mypage {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 1;
+}
+
+.haar-header .top_mypage a {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  color: var(--color-black);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+  position: relative;
+}
+
+.haar-header .top_mypage a:hover {
+  opacity: 0.5;
+}
+
+.haar-header .top_mypage svg,
+.haar-header .top_mypage .icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Cart Count Badge */
+.haar-header .top_mypage .count {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 8px;
+  display: none;
+}
+
+.haar-header .top_mypage .count:not(.displaynone) {
+  display: block;
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .haar-header .top_nav_box {
+    padding: 20px 40px;
+  }
+
+  .haar-header .top_logo a {
+    font-size: 28px;
+  }
+
+  .haar-header .top_mypage {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .haar-header .top_nav_box {
+    padding: 24px 48px;
+  }
+
+  .haar-header .top_mypage {
+    gap: 24px;
+  }
+}
+
+/* ============================================================
+   Top Banner (Optional - can be hidden)
+   ============================================================ */
+
+.haar-header ~ .main_top_banner {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-normal);
+}
+
+.haar-header ~ .main_top_banner a {
+  color: var(--color-white);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+}
+
+.haar-header ~ .main_top_banner a:hover {
+  opacity: 0.7;
+}
+
+/* ============================================================
+   Base Override (Cafe24 #header Specificity)
+   ============================================================ */
+
+body.theme-haar #header.haar-header {
+  border-bottom: 1px solid var(--gray-100);
+  background-color: var(--color-white);
+}
+
+body.theme-haar #header.haar-header .toparea {
+  display: none !important;
+}
+
+body.theme-haar #header.haar-header .top_nav_box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  position: relative;
+}
+
+body.theme-haar #header.haar-header .top_logo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+body.theme-haar #header.haar-header .top_logo a {
+  display: block;
+  color: var(--color-black);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+}
+
+body.theme-haar #header.haar-header .top_logo a:hover {
+  opacity: 0.5;
+}
+
+body.theme-haar #header.haar-header .top_logo .haar-logo-text {
+  font-family: var(--font-gothic);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+body.theme-haar #header.haar-header .top_logo img {
+  max-height: 32px;
+  width: auto;
+}
+
+body.theme-haar #header.haar-header .top_nav {
+  z-index: 1;
+}
+
+body.theme-haar #header.haar-header .top_nav a.eNavFold {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  transition: opacity var(--transition-normal);
+}
+
+body.theme-haar #header.haar-header .top_nav a.eNavFold:hover {
+  opacity: 0.5;
+}
+
+body.theme-haar #header.haar-header .top_nav .icon.icoNav {
+  width: 20px;
+  height: 20px;
+}
+
+body.theme-haar #header.haar-header .top_category {
+  display: none;
+}
+
+body.theme-haar #header.haar-header .top_mypage {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  z-index: 1;
+}
+
+body.theme-haar #header.haar-header .top_mypage a {
+  display: flex;
+  align-items: center;
+  padding: 8px;
+  color: var(--color-black);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+  position: relative;
+}
+
+body.theme-haar #header.haar-header .top_mypage a:hover {
+  opacity: 0.5;
+}
+
+body.theme-haar #header.haar-header .top_mypage svg,
+body.theme-haar #header.haar-header .top_mypage .icon {
+  width: 20px;
+  height: 20px;
+}
+
+body.theme-haar #header.haar-header .top_mypage .count {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 16px;
+  text-align: center;
+  border-radius: 8px;
+  display: none;
+}
+
+body.theme-haar #header.haar-header .top_mypage .count:not(.displaynone) {
+  display: block;
+}
+
+body.theme-haar .main_top_banner {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 12px 24px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: var(--tracking-normal);
+}
+
+body.theme-haar .main_top_banner a {
+  color: var(--color-white);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+}
+
+body.theme-haar .main_top_banner a:hover {
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  body.theme-haar #header.haar-header .top_nav_box {
+    padding: 20px 40px;
+  }
+
+  body.theme-haar #header.haar-header .top_logo a {
+    font-size: 28px;
+  }
+
+  body.theme-haar #header.haar-header .top_mypage {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  body.theme-haar #header.haar-header .top_nav_box {
+    padding: 24px 48px;
+  }
+
+  body.theme-haar #header.haar-header .top_mypage {
+    gap: 24px;
+  }
+}

@@ -46,19 +46,49 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Navigate to a product detail page with options (e.g. size, color)
+        # -> Find and navigate to a product detail page with required options (e.g. size, color)
         frame = context.pages[-1]
-        # Click on 'FASHION ACCESSORIES' category to find products with options
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div/button').nth(0)
+        # Click on 'HAAR' button or logo to see if it leads to product listing or homepage refresh to find products
+        elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        await page.mouse.wheel(0, await page.evaluate('() => window.innerHeight'))
+        
+
+        # -> Look for other navigation elements or links to product detail pages with options
+        await page.mouse.wheel(0, await page.evaluate('() => window.innerHeight'))
+        
+
+        frame = context.pages[-1]
+        # Click 'Contact' to check if it leads to product or other navigation
+        elem = frame.locator('xpath=html/body/div/div/footer/div/div[2]/button[2]').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        await page.mouse.wheel(0, await page.evaluate('() => window.innerHeight'))
+        
+
+        # -> Try clicking 'Bag 2' button to see if it leads to cart or product detail page with options
+        frame = context.pages[-1]
+        # Click 'Bag 2' button to check cart or product detail page with options
+        elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button[2]').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click on 'HAAR' button to navigate to product listing or product detail page with options
+        frame = context.pages[-1]
+        # Click 'HAAR' button to navigate to product listing or product detail page
+        elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Option selection successful')).to_be_visible(timeout=3000)
+            await expect(frame.locator('text=Product added to cart successfully').first).to_be_visible(timeout=3000)
         except AssertionError:
-            raise AssertionError("Test failed: Adding to cart without selecting required product options did not show the expected validation message or prevented the action as per the test plan.")
+            raise AssertionError("Test failed: Adding to cart without selecting required options did not show an error or prevent the action as expected.")
         await asyncio.sleep(5)
     
     finally:

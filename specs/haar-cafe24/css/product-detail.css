@@ -1,0 +1,277 @@
+.page-product {
+  background: var(--color-white);
+  color: var(--color-black);
+  min-height: 100vh;
+}
+
+.product-main {
+  padding-top: 6.5rem;
+}
+
+.product-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.product-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.product-image {
+  background: var(--color-gray-100);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 75%;
+  height: 75%;
+  object-fit: contain;
+  transition: transform 700ms var(--ease-out);
+}
+
+.product-image:hover img {
+  transform: scale(1.02);
+}
+
+.product-summary {
+  padding: 2.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.back-link {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.product-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.product-price {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+
+.product-tabs {
+  display: flex;
+  gap: 1.5rem;
+  border-bottom: 1px solid var(--color-gray-200);
+  padding-bottom: 0.75rem;
+}
+
+.tab {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+.tab.is-active {
+  opacity: 1;
+  border-bottom: 1px solid var(--color-black);
+  padding-bottom: 0.25rem;
+}
+
+.product-description {
+  font-size: 0.75rem;
+  line-height: 1.6;
+  opacity: 0.8;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.product-color {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.color-dot {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d1d5db, #9ca3af);
+  border: 1px solid var(--color-gray-200);
+}
+
+.product-sizes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.size-list {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.size-chip {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--color-gray-300);
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: all 200ms var(--ease-standard);
+}
+
+.size-chip.is-active,
+.size-chip:hover {
+  border-color: var(--color-black);
+}
+
+.size-chip.is-active {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.size-guide {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  opacity: 0.8;
+  align-self: flex-start;
+}
+
+.add-to-cart {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.product-notes {
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  opacity: 0.6;
+}
+
+.product-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.product-links button {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-align: left;
+  opacity: 0.8;
+}
+
+.newsletter {
+  margin-top: 3rem;
+  padding: 4rem 1.5rem;
+  border-top: 1px solid var(--color-gray-200);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1.5rem;
+}
+
+.newsletter h3 {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.newsletter p {
+  font-size: 0.75rem;
+  line-height: 1.7;
+  max-width: 26rem;
+  opacity: 0.7;
+}
+
+.newsletter-form {
+  width: min(100%, 30rem);
+  position: relative;
+}
+
+.newsletter-form input {
+  width: 100%;
+  border: 1px solid var(--color-black);
+  padding: 0.75rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.newsletter-form button {
+  position: absolute;
+  top: 50%;
+  right: 1.5rem;
+  transform: translateY(-50%);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.newsletter-terms {
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  max-width: 32rem;
+  opacity: 0.7;
+}
+
+.newsletter-terms button {
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+@media (min-width: 64rem) {
+  .product-layout {
+    flex-direction: row;
+  }
+
+  .product-gallery {
+    width: 50%;
+  }
+
+  .product-summary {
+    width: 50%;
+    position: sticky;
+    top: 6rem;
+    align-self: flex-start;
+    padding: 2.5rem 3rem;
+  }
+
+  .newsletter {
+    padding: 5rem 2rem;
+  }
+}

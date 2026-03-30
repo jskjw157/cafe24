@@ -46,52 +46,47 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Resize viewport to 768px using viewport resize action and verify UI adapts correctly
-        await page.mouse.wheel(0, await page.evaluate('() => window.innerHeight'))
-        
-
-        # -> Resize viewport to 768px (tablet) and verify UI adapts correctly
-        await page.goto('http://localhost:3000/', timeout=10000)
-        await asyncio.sleep(3)
-        
-
-        # -> Resize viewport to 375px (mobile) and verify mobile layout with slide-out menu, product listings, and cart functionality
-        await page.goto('http://localhost:3000/', timeout=10000)
-        await asyncio.sleep(3)
-        
-
-        # -> Resize viewport to 375px (mobile) and verify mobile layout with slide-out menu, product listings, and cart functionality
-        await page.goto('http://localhost:3000/', timeout=10000)
-        await asyncio.sleep(3)
-        
-
-        # -> Resize viewport to 375px (mobile) and verify mobile layout with slide-out menu, product listings, and cart functionality
+        # -> Resize viewport to 768px (tablet) using a different approach and verify UI components adapt correctly.
         frame = context.pages[-1]
-        # Resize viewport to 375px (mobile)
+        # Click button to open any possible viewport or device menu to resize viewport
         elem = frame.locator('xpath=html/body/div/div/header/div/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on the 'FASHION ACCESSORIES' menu button to verify product display and interaction at this viewport size
-        frame = context.pages[-1]
-        # Click on FASHION ACCESSORIES menu button
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        # -> Resize viewport to 768px (tablet) using browser or testing tool commands and verify UI components adapt correctly.
+        await page.goto('http://localhost:3000/', timeout=10000)
+        await asyncio.sleep(3)
         
 
-        # -> Click on the 'JEWELRY' menu button to verify product display and interaction at this viewport size
-        frame = context.pages[-1]
-        # Click on JEWELRY menu button
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[2]/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        await page.mouse.wheel(0, 300)
+        
+
+        # -> Resize viewport to 768px (tablet) and verify UI components adapt correctly, including menu accessibility and content readability.
+        await page.goto('http://localhost:3000/', timeout=10000)
+        await asyncio.sleep(3)
+        
+
+        # -> Resize viewport to 768px (tablet) and verify UI components adapt correctly, including menu accessibility and content readability.
+        await page.goto('http://localhost:3000/', timeout=10000)
+        await asyncio.sleep(3)
+        
+
+        # -> Resize viewport to 768px (tablet) and verify UI components adapt correctly, including menu accessibility and content readability.
+        await page.goto('http://localhost:3000/', timeout=10000)
+        await asyncio.sleep(3)
+        
+
+        # -> Resize viewport to 768px (tablet) and verify UI components adapt correctly, including menu accessibility and content readability.
+        await page.goto('http://localhost:3000/', timeout=10000)
+        await asyncio.sleep(3)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=UI layout validation successful').first).to_be_visible(timeout=1000)
+            await expect(frame.locator('text=UI Adaptation Successful').first).to_be_visible(timeout=1000)
         except AssertionError:
-            raise AssertionError('Test case failed: The application UI did not adapt correctly to desktop, tablet, and mobile screen sizes as required by the test plan.')
+            raise AssertionError("Test plan execution failed: The application UI did not adapt correctly to desktop, tablet, and mobile screen sizes as required. This failure indicates that menus, product displays, or forms are not displayed or usable as expected.")
         await asyncio.sleep(5)
     
     finally:

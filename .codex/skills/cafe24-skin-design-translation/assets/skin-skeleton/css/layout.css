@@ -1,0 +1,41 @@
+.site-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.hero {
+  display: grid;
+  gap: var(--space-md);
+  align-items: center;
+  padding: var(--space-xl) 0;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.hero-copy {
+  max-width: 560px;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: var(--font-size-xl);
+  margin: 0 0 var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .site-container {
+    padding: var(--space-lg) var(--space-md);
+  }
+
+  .hero-title {
+    font-size: 32px;
+  }
+}

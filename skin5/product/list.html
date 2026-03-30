@@ -1,21 +1,31 @@
 <!--@layout(/layout/basic/layout.html)-->
 <!--@js(/js/module/product/menucategory.js)-->
 <!--@css(/css/module/product/menupackage.css)-->
-<div class="section path" module="product_headcategory" data-ez-module="product-head-breadcrumb/1" data-ez="contents-1pvbocc-1">
-	<span>현재 위치</span>
-	<ol>
-		<li><a href="/">홈</a></li>
-		<li class="{$disp_cate_1|display}"><a href="{$link_product_list_1}">{$name_1}</a></li>
-		<li class="{$disp_cate_2|display}"><a href="{$link_product_list_2}">{$name_2}</a></li>
-		<li class="{$disp_cate_3|display}"><a href="{$link_product_list_3}">{$name_3}</a></li>
-		<li class="{$disp_cate_4|display}"><strong><a href="{$link_product_list_4}">{$name_4}</a></strong></li>
-	</ol>
+<div class="section path haar-breadcrumb" module="product_headcategory" data-ez-module="product-head-breadcrumb/1" data-ez="contents-1pvbocc-1">
+	<span class="haar-breadcrumb-text">ALL ITEM / {$name_1} / {$name_2}</span>
 </div>
-<div class="section titleArea" module="product_headcategory" data-ez-module="product-list-head-title/1" data-ez="contents-0taxcwn-1">
+<div class="section titleArea" module="product_headcategory" data-ez-module="product-list-head-title/1" data-ez="contents-0taxcwn-1" style="display:none;">
     <h2>{$title_text_or_image}</h2>
     <span class="likeButton {$disp_likecate_class}"><button type="button">{$disp_likecate_icon}<strong>{$disp_likecate_count}</strong></button></span>
 </div>
-<div class="section ec-base-tab typeMenu" data-ez-module="product-list-subcategory/1" data-ez="contents-0obkvki-1">
+
+<!-- HAAR Brand Description -->
+<div class="haar-brand-desc">
+	<div class="haar-desc-col">
+		<p>HAAR began as an experimental line of jewelry — innovative pop art inspired designs capturing a distinct aesthetic.</p>
+	</div>
+	<div class="haar-desc-col">
+		<p>With apparel created as a canvas to complete the story, HAAR evolved into designing unisex collections.</p>
+	</div>
+</div>
+
+<!-- HAAR Filter Bar -->
+<div class="haar-filter-bar">
+	<button class="haar-filter-btn haar-hover">FILTER & SORT</button>
+	<span class="haar-product-count" module="product_listnormal">{$total_count} PRODUCTS</span>
+</div>
+
+<div class="section ec-base-tab typeMenu" data-ez-module="product-list-subcategory/1" data-ez="contents-0obkvki-1" style="display:none;">
 	<div class="display_tablet_only">
 		<ul class="menuCategory menu">
 			<li module="product_displaysubcategory" style="display:{$display};" class="{$selected}">
@@ -86,6 +96,7 @@
 	<!--@import(/product/shoppQ/searchContent.html)-->
 	<div module="product_normalpackage" class="product_scrollx">
 		<!--@css(/css/module/product/listnormal.css)-->
+		<!--@css(/layout/basic/css/haar-collection.css)-->
 		<!--@js(/js/module/product/normalmenu.js)-->
 		<ez-prop data-version="1.0.0">
 			<ez-var data-prop="layout" data-namespace="ez.module.product-list.layout" data-type="array">
@@ -97,7 +108,7 @@
 				<ez-item data-id="grid5 list_gallery" data-name="이미지강조5단형(PC 5열/MOBILE 2열)"></ez-item>
 			</ez-var>
 		</ez-prop>
-		<div module="product_normalmenu">
+		<div module="product_normalmenu" style="display:none;">
 			<!--
 				$compare_page = /product/compare.html
 			-->
@@ -130,7 +141,7 @@
 				</p>
 			</fieldset>
 		</div>
-		<div data-ez-holder="product_list">
+		<div data-ez-holder="product_list" class="haar-product-grid">
 			<div module="product_listnormal" class="ec-base-product">
 				<!--
 					$count = 20

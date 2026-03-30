@@ -53,7 +53,7 @@ async def run_test():
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Switch to dark mode if supported to verify header UI elements with dark theme colors and styles.
+        # -> Switch to dark mode to verify header UI elements with dark theme colors and styles.
         frame = context.pages[-1]
         # Click button to switch to dark mode if available
         elem = frame.locator('xpath=html/body/div/div/div[4]/div/div/button[2]').nth(0)
@@ -63,7 +63,7 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Header theme successfully applied')).to_be_visible(timeout=1000)
+            await expect(frame.locator('text=Header theme successfully switched to neon rainbow mode').first).to_be_visible(timeout=1000)
         except AssertionError:
             raise AssertionError('Test case failed: Header components did not adapt correctly to light and dark states across different viewport sizes as per the test plan.')
         await asyncio.sleep(5)

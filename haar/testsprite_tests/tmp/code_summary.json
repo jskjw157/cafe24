@@ -1,96 +1,145 @@
 {
-  "projectName": "haar",
-  "projectType": "frontend",
-  "description": "HAAR - Premium fashion jewelry e-commerce website with modern UI inspired by AMBUSH brand aesthetic",
-  "techStack": {
-    "framework": "React 19",
-    "buildTool": "Vite 6",
-    "language": "TypeScript",
-    "styling": "Tailwind CSS (CDN)",
-    "additionalLibraries": [
-      "@google/genai (AI integration)"
-    ]
-  },
-  "developmentServer": {
-    "port": 3000,
-    "host": "0.0.0.0",
-    "command": "npm run dev"
-  },
+  "tech_stack": [
+    "TypeScript 5.8.2",
+    "React 19.2.3",
+    "Vite 6.2.0",
+    "Tailwind CSS 3.4.17",
+    "Framer Motion 12.23.26",
+    "Iconify React (Tabler icons)",
+    "localStorage (data persistence)",
+    "Context API (state management)"
+  ],
   "features": [
     {
-      "name": "Navigation & Menu",
-      "description": "Slide-out menu with expandable categories (Jewelry, Accessories, Collections)",
-      "components": ["App.tsx"]
+      "name": "Authentication System",
+      "description": "User authentication with login/logout flow, mock user data, and session management with localStorage persistence",
+      "files": [
+        "context/AuthContext.tsx",
+        "components/AccountView.tsx"
+      ]
     },
     {
-      "name": "Home View",
-      "description": "Artistic landing page with grain overlay and abstract gradient effects",
-      "components": ["App.tsx"]
+      "name": "Shopping Cart Management",
+      "description": "Add/remove cart items, quantity adjustment, cart total calculation, localStorage sync across tabs",
+      "files": [
+        "context/CartContext.tsx",
+        "components/CartView.tsx"
+      ]
     },
     {
-      "name": "Account/Login",
-      "description": "User account management view",
-      "components": ["AccountView.tsx"]
+      "name": "Wishlist Management",
+      "description": "Toggle favorite products, wishlist persistence, heart icon feedback with Framer Motion",
+      "files": [
+        "context/WishlistContext.tsx",
+        "components/WishlistView.tsx"
+      ]
     },
     {
-      "name": "Product Collection",
-      "description": "Product listing with category filtering",
-      "components": ["CollectionView.tsx"]
+      "name": "Product Collection Grid",
+      "description": "Responsive product grid (2-col mobile, 3-col tablet, 4-col desktop), filtering by category/price/color, sorting (newest/price/name), grayscale image hover effects",
+      "files": [
+        "components/CollectionView.tsx"
+      ]
     },
     {
-      "name": "Product Detail",
-      "description": "Individual product view with add-to-cart functionality",
-      "components": ["ProductDetailView.tsx"]
+      "name": "Advanced Product Filtering",
+      "description": "Modal-based filter system with category, price range slider, color swatches, material filters, active filter badges, clear all functionality",
+      "files": [
+        "components/FilterModal.tsx"
+      ]
     },
     {
-      "name": "Shopping Cart",
-      "description": "Cart management with item count, checkout flow",
-      "components": ["CartView.tsx"]
+      "name": "Product Detail Page",
+      "description": "Image gallery with thumbnail navigation, size selector, add to cart/wishlist buttons, product description, price display",
+      "files": [
+        "components/ProductDetailView.tsx"
+      ]
+    },
+    {
+      "name": "4-Step Checkout Flow",
+      "description": "Multi-step checkout: (1) Shipping info form, (2) Payment method selection (card/paypal/bank), (3) Order review with edit capability, (4) Order confirmation with generated order ID",
+      "files": [
+        "components/CheckoutView.tsx"
+      ]
+    },
+    {
+      "name": "Account Dashboard",
+      "description": "Main account hub with sub-navigation (Account Details, Order History, Addresses, Payment Cards, Password, Wishlist), barcode member ID display, responsive sidebar menu",
+      "files": [
+        "components/AccountView.tsx"
+      ]
+    },
+    {
+      "name": "Order History Tracking",
+      "description": "Order list with status filters (All/Processing/Shipped/Delivered), expandable order details, product thumbnails, order date/total display",
+      "files": [
+        "components/OrderHistoryView.tsx"
+      ]
+    },
+    {
+      "name": "Address Management (CRUD)",
+      "description": "Add/edit/delete shipping addresses, set default address, form validation for address fields, grid layout of address cards",
+      "files": [
+        "components/AddressesView.tsx"
+      ]
+    },
+    {
+      "name": "Payment Card Management",
+      "description": "Add/edit/delete payment cards, card number masking (last 4 digits visible), card type auto-detection (Visa/Mastercard/Amex), set default payment method",
+      "files": [
+        "components/PaymentCardsView.tsx"
+      ]
+    },
+    {
+      "name": "Password Change",
+      "description": "Current password verification, new password strength indicator (weak/medium/strong), password confirmation matching, validation feedback",
+      "files": [
+        "components/ChangePasswordView.tsx"
+      ]
+    },
+    {
+      "name": "Hybrid Icon System",
+      "description": "Custom brand SVG icons (CrossIcon, BannerLogo, SmallLogoIcon) combined with Iconify Tabler UI icons (user, heart, bag, search, etc.), consistent 1.2px stroke width",
+      "files": [
+        "components/Icons.tsx"
+      ]
+    },
+    {
+      "name": "Main Application Router",
+      "description": "View state management (HOME, COLLECTION, PRODUCT_DETAIL, CART, CHECKOUT, ACCOUNT, WISHLIST), navigation between views, side menu overlay with Framer Motion animations",
+      "files": [
+        "App.tsx"
+      ]
+    },
+    {
+      "name": "Type Definitions",
+      "description": "TypeScript interfaces for Product, User, CartItem, WishlistItem, Order, Address, PaymentCard, ShippingInfo, PaymentInfo. Enums for ViewState, CheckoutStep, AccountSubView",
+      "files": [
+        "types.ts"
+      ]
+    },
+    {
+      "name": "Application Entry Point",
+      "description": "React 19 StrictMode setup, Context Provider hierarchy (Auth > Cart > Wishlist), root element mounting",
+      "files": [
+        "index.tsx"
+      ]
+    },
+    {
+      "name": "Gemini AI Integration",
+      "description": "Google Generative AI service integration for potential AI features (currently set up but not actively used in UI)",
+      "files": [
+        "services/geminiService.ts"
+      ]
+    },
+    {
+      "name": "Design System Tokens",
+      "description": "Gothic A1 font integration, Tailwind custom configuration (colors, typography, spacing), grain overlay effect, Chrome Hearts aesthetic guidelines",
+      "files": [
+        "tailwind.config.js",
+        "index.css",
+        "DESIGN_TOKENS.md"
+      ]
     }
-  ],
-  "views": [
-    "HOME",
-    "ACCOUNT",
-    "COLLECTION",
-    "PRODUCT_DETAIL",
-    "CART"
-  ],
-  "userFlows": [
-    {
-      "name": "Browse Products",
-      "steps": ["Open menu", "Select category", "View collection", "Click product", "View details"]
-    },
-    {
-      "name": "Add to Cart",
-      "steps": ["View product detail", "Click add to cart", "Navigate to cart"]
-    },
-    {
-      "name": "Account Access",
-      "steps": ["Click login/user icon", "View account page"]
-    },
-    {
-      "name": "Checkout Flow",
-      "steps": ["Open cart", "Review items", "Click checkout"]
-    }
-  ],
-  "sourceFiles": [
-    "App.tsx",
-    "index.tsx",
-    "types.ts",
-    "components/AccountView.tsx",
-    "components/CollectionView.tsx",
-    "components/ProductDetailView.tsx",
-    "components/CartView.tsx",
-    "components/Icons.tsx",
-    "services/geminiService.ts"
-  ],
-  "testRecommendations": [
-    "Navigation between views",
-    "Menu open/close functionality",
-    "Category expansion in menu",
-    "Add to cart functionality",
-    "Cart item count updates",
-    "Product detail display",
-    "Responsive header states (light/dark views)"
   ]
 }

@@ -53,24 +53,17 @@ async def run_test():
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on the close icon inside the navigation menu to close it
+        # -> Click on the close icon inside navigation menu to close it
         frame = context.pages[-1]
         # Click on the close icon inside the navigation menu to close it
         elem = frame.locator('xpath=html/body/div').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Try alternative methods to close the navigation menu, such as clicking outside the menu or pressing the escape key, or report the issue if these fail.
-        frame = context.pages[-1]
-        # Click outside the navigation menu area to try closing it
-        elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Navigation menu opened successfully').first).to_be_visible(timeout=1000)
+            await expect(frame.locator('text=Navigation menu opened successfully').first).to_be_visible(timeout=3000)
         except AssertionError:
             raise AssertionError('Test case failed: The slide-out navigation menu did not open and close correctly as expected in the test plan.')
         await asyncio.sleep(5)

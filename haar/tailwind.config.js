@@ -9,10 +9,11 @@ export default {
         extend: {
             fontFamily: {
                 sans: ['Inter', 'sans-serif'],
+                gothic: ['"Gothic A1"', 'sans-serif'],
                 pirata: ['"Pirata One"', 'cursive'],
             },
             colors: {
-                // Add specific colors if needed, but for now we follow the existing design
+                silver: '#C0C0C0',
             }
         },
     },

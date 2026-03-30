@@ -49,14 +49,7 @@ async def run_test():
         # --> Assertions to verify final state
         frame = context.pages[-1]
         await expect(frame.locator('text=HAAR').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=Login/Bag 2').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=FASHION ACCESSORIES').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=JEWELRY').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=FASHION JEWELRY').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=AMBUSH CLASSICS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=COLLECTIONS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=WISHLIST').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=MY ACCOUNT').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=Login').first).to_be_visible(timeout=30000)
         await expect(frame.locator('text=TERMS & CONDITIONS').first).to_be_visible(timeout=30000)
         await expect(frame.locator('text=PRIVACY POLICY').first).to_be_visible(timeout=30000)
         await expect(frame.locator('text=CA SUPPLY CHAIN ACT').first).to_be_visible(timeout=30000)

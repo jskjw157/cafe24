@@ -1,0 +1,432 @@
+@charset "utf-8";
+
+/* ============================================================
+   HAAR Shopping Cart Page Styles
+   ============================================================ */
+
+/* ============================================================
+   Cart Page Header
+   ============================================================ */
+
+.ec-base-box.typeMember .information h3 {
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--gray-200);
+}
+
+/* ============================================================
+   Order Table
+   ============================================================ */
+
+.ec-base-table.typeList {
+  width: 100%;
+  border: none;
+  border-collapse: collapse;
+  margin-bottom: 48px;
+}
+
+.ec-base-table.typeList thead {
+  border-top: 1px solid var(--color-black);
+  border-bottom: 1px solid var(--gray-200);
+}
+
+.ec-base-table.typeList thead th {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  padding: 16px 12px;
+  text-align: center;
+  opacity: 0.8;
+  background-color: transparent;
+}
+
+.ec-base-table.typeList tbody tr {
+  border-bottom: 1px solid var(--gray-100);
+}
+
+.ec-base-table.typeList tbody td {
+  padding: 24px 12px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+/* Product Image Cell */
+.ec-base-table.typeList .thumb {
+  width: 120px;
+}
+
+.ec-base-table.typeList .thumb img {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  transition: filter var(--transition-slow);
+  background-color: var(--gray-50);
+  padding: 12px;
+}
+
+.ec-base-table.typeList .thumb img:hover {
+  filter: grayscale(0%);
+}
+
+/* Product Info Cell */
+.ec-base-table.typeList .product {
+  text-align: left;
+}
+
+.ec-base-table.typeList .product .name {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.ec-base-table.typeList .product .name a {
+  color: var(--color-black);
+  text-decoration: none;
+  transition: opacity var(--transition-normal);
+}
+
+.ec-base-table.typeList .product .name a:hover {
+  opacity: 0.6;
+}
+
+.ec-base-table.typeList .product .option {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  opacity: 0.6;
+  margin-top: 4px;
+}
+
+/* Price Cell */
+.ec-base-table.typeList .price,
+.ec-base-table.typeList .total {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.ec-base-table.typeList .price strong,
+.ec-base-table.typeList .total strong {
+  font-weight: 600;
+}
+
+/* Quantity Cell */
+.ec-base-table.typeList .quantity {
+  width: 120px;
+}
+
+.ec-base-table.typeList .quantity .ec-base-qty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border: 1px solid var(--gray-300);
+}
+
+.ec-base-table.typeList .quantity .ec-base-qty input {
+  width: 40px;
+  height: 32px;
+  text-align: center;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.ec-base-table.typeList .quantity .ec-base-qty button {
+  width: 32px;
+  height: 32px;
+  background-color: var(--color-white);
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ec-base-table.typeList .quantity .ec-base-qty button:hover {
+  background-color: var(--gray-100);
+}
+
+/* Delete Cell */
+.ec-base-table.typeList .button {
+  width: 60px;
+}
+
+.ec-base-table.typeList .button .btnDelete {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--gray-300);
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: var(--color-black);
+  opacity: 0.5;
+}
+
+.ec-base-table.typeList .button .btnDelete:hover {
+  opacity: 1;
+  border-color: var(--color-black);
+}
+
+/* ============================================================
+   Order Summary (Right Sidebar)
+   ============================================================ */
+
+.ec-base-box.typeThin {
+  border: 1px solid var(--gray-200);
+  padding: 32px 24px;
+  background-color: var(--gray-50);
+}
+
+.ec-base-box.typeThin .head {
+  display: none; /* Hide default heading */
+}
+
+.ec-base-box.typeThin .content {
+  padding: 0;
+}
+
+/* Summary Table */
+.ec-base-box.typeThin table {
+  width: 100%;
+  border: none;
+  margin-bottom: 24px;
+}
+
+.ec-base-box.typeThin table th {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  text-align: left;
+  padding: 12px 0;
+  opacity: 0.7;
+}
+
+.ec-base-box.typeThin table td {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  padding: 12px 0;
+}
+
+.ec-base-box.typeThin table .sum {
+  border-top: 1px solid var(--gray-300);
+  padding-top: 16px;
+}
+
+.ec-base-box.typeThin table .sum th {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 1;
+}
+
+.ec-base-box.typeThin table .sum td {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Checkout Button */
+.ec-base-box.typeThin .ec-base-button {
+  margin-top: 16px;
+}
+
+.ec-base-box.typeThin .ec-base-button .btnSubmit {
+  width: 100%;
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 16px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+  text-align: center;
+}
+
+.ec-base-box.typeThin .ec-base-button .btnSubmit:hover {
+  background-color: var(--gray-800);
+}
+
+.ec-base-box.typeThin .ec-base-button .btnNormal {
+  width: 100%;
+  background-color: var(--color-white);
+  color: var(--color-black);
+  padding: 14px 24px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border: 1px solid var(--color-black);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  text-align: center;
+  margin-top: 8px;
+}
+
+.ec-base-box.typeThin .ec-base-button .btnNormal:hover {
+  background-color: var(--color-black);
+  color: var(--color-white);
+}
+
+/* ============================================================
+   Bulk Actions
+   ============================================================ */
+
+.ec-base-prdInfo {
+  border: 1px solid var(--gray-200);
+  padding: 16px 20px;
+  background-color: var(--gray-50);
+  margin-bottom: 16px;
+}
+
+.ec-base-prdInfo ul {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ec-base-prdInfo li {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  opacity: 0.7;
+}
+
+.ec-base-prdInfo .btnNormal {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-normal);
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border: 1px solid var(--gray-300);
+  background-color: var(--color-white);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.ec-base-prdInfo .btnNormal:hover {
+  border-color: var(--color-black);
+}
+
+/* ============================================================
+   Empty Cart State
+   ============================================================ */
+
+.ec-base-empty {
+  text-align: center;
+  padding: 120px 24px;
+}
+
+.ec-base-empty p {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  opacity: 0.6;
+  margin-bottom: 32px;
+}
+
+.ec-base-empty .btnSubmit {
+  background-color: var(--color-black);
+  color: var(--color-white);
+  padding: 14px 32px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition-normal);
+}
+
+.ec-base-empty .btnSubmit:hover {
+  background-color: var(--gray-800);
+}
+
+/* ============================================================
+   Responsive Adjustments
+   ============================================================ */
+
+@media (max-width: 767px) {
+  /* Stack table cells on mobile */
+  .ec-base-table.typeList,
+  .ec-base-table.typeList thead,
+  .ec-base-table.typeList tbody,
+  .ec-base-table.typeList th,
+  .ec-base-table.typeList td,
+  .ec-base-table.typeList tr {
+    display: block;
+  }
+
+  .ec-base-table.typeList thead {
+    display: none; /* Hide table headers on mobile */
+  }
+
+  .ec-base-table.typeList tbody tr {
+    margin-bottom: 24px;
+    border: 1px solid var(--gray-200);
+    padding: 16px;
+  }
+
+  .ec-base-table.typeList tbody td {
+    padding: 8px 0;
+    text-align: left;
+    border: none;
+  }
+
+  .ec-base-table.typeList .thumb {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+
+  .ec-base-table.typeList .thumb img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .ec-base-table.typeList .quantity {
+    width: 100%;
+  }
+
+  .ec-base-table.typeList .quantity .ec-base-qty {
+    justify-content: flex-start;
+  }
+
+  .ec-base-table.typeList .button {
+    width: 100%;
+    text-align: left;
+  }
+
+  .ec-base-box.typeThin {
+    padding: 24px 20px;
+  }
+
+  .ec-base-prdInfo ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

@@ -46,82 +46,85 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Click on the 'COLLECTIONS' button to open Collection view
+        # -> Use navigation menu to open Collection view
         frame = context.pages[-1]
-        # Click on the 'COLLECTIONS' button in the navigation menu to open Collection view
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[3]/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the first product image to open Product Detail view
-        frame = context.pages[-1]
-        # Click on the first product image in the Collection view to open Product Detail view
-        elem = frame.locator('xpath=html/body/div/div/main/div/div[2]/div[2]/div/img').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the 'Bag 2' button (index 4) to navigate to Cart view.
-        frame = context.pages[-1]
-        # Click on the 'Bag 2' button in the top navigation to open Cart view
-        elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button[2]').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the 'MY ACCOUNT' button (index 14) in the navigation menu to open Account view.
-        frame = context.pages[-1]
-        # Click on the 'MY ACCOUNT' button in the navigation menu to open Account view
-        elem = frame.locator('xpath=html/body/div/div/div/div[2]/nav/div[4]/button[2]').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the 'HAAR®' logo (index 2) to navigate back to Home view.
-        frame = context.pages[-1]
-        # Click on the 'HAAR®' logo to navigate back to Home view
+        # Click on 'HAAR' button which likely leads to Home or main navigation menu
         elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on the 'COLLECTIONS' button (index 14) to navigate to Collection view again and verify state preservation.
+        # -> Try clicking the 'Bag 2' button (index 4) to see if it navigates to Cart view or reveals navigation options
         frame = context.pages[-1]
-        # Click on the 'COLLECTIONS' button in the navigation menu to open Collection view again and verify state preservation.
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[3]/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the first product image (index 19) in the Collection view to open Product Detail view again and verify state preservation.
-        frame = context.pages[-1]
-        # Click on the first product image in the Collection view to open Product Detail view again
-        elem = frame.locator('xpath=html/body/div/div/main/div/div[2]/div[2]/div/img').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the 'Bag 2' button (index 5) in the top navigation to navigate to Cart view and verify state preservation.
-        frame = context.pages[-1]
-        # Click on the 'Bag 2' button in the top navigation to navigate to Cart view and verify state preservation.
-        elem = frame.locator('xpath=html/body/div/div/div/div/div[2]/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the 'Bag 2' button (index 4) in the top navigation to navigate to Cart view and verify state preservation.
-        frame = context.pages[-1]
-        # Click on the 'Bag 2' button in the top navigation to navigate to Cart view and verify state preservation.
+        # Click on 'Bag 2' button to check if it navigates to Cart view or reveals navigation menu
         elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button[2]').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on the 'MY ACCOUNT' button (index 14) in the navigation menu to open Account view and verify state preservation.
+        # -> Click on 'COLLECTION' button (index 22) to navigate to Collection view
         frame = context.pages[-1]
-        # Click on the 'MY ACCOUNT' button in the navigation menu to open Account view and verify state preservation.
-        elem = frame.locator('xpath=html/body/div/div/div/div[2]/nav/div[4]/button[2]').nth(0)
+        # Click on 'COLLECTION' button to navigate to Collection view
+        elem = frame.locator('xpath=html/body/div/div/footer/div/div[2]/button[2]').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Try clicking the 'Login' button (index 3) to navigate to Account view or reveal login options
+        frame = context.pages[-1]
+        # Click on 'Login' button to navigate to Account view or show login options
+        elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Input email and password, then click LOGIN button to test login functionality and state persistence
+        frame = context.pages[-1]
+        # Input email address for login
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/section/div/input').nth(0)
+        await page.wait_for_timeout(3000); await elem.fill('jskjw157@gmail.com')
+        
+
+        frame = context.pages[-1]
+        # Input password for login
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div/section/form/div[2]/div/input').nth(0)
+        await page.wait_for_timeout(3000); await elem.fill('wldnjs12')
+        
+
+        frame = context.pages[-1]
+        # Click LOGIN button to submit login form
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div/section/form/button[2]').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click on 'HAAR®' button (index 2) to navigate to Home view
+        frame = context.pages[-1]
+        # Click on 'HAAR®' button to navigate to Home view
+        elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Try clicking the 'Login' button (index 3) to navigate to Account view or show login options
+        frame = context.pages[-1]
+        # Click on 'Login' button to navigate to Account view or show login options
+        elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Click on 'COLLECTION' button (index 31) to navigate to Collection view
+        frame = context.pages[-1]
+        # Click on 'COLLECTION' button to navigate to Collection view
+        elem = frame.locator('xpath=html/body/div/div/footer/div/div[2]/button[2]').nth(0)
+        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        
+
+        # -> Try direct URL navigation to Collection view to bypass UI navigation issues
+        await page.goto('http://localhost:3000/collection', timeout=10000)
+        await asyncio.sleep(3)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
-        await expect(frame.locator('text=COLLECTIONS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=Bag 2').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=MY ACCOUNT').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=HAAR®').first).to_be_visible(timeout=30000)
+        try:
+            await expect(frame.locator('text=Navigation Successful').first).to_be_visible(timeout=1000)
+        except AssertionError:
+            raise AssertionError("Test plan execution failed: Navigation between main app views (Home, Account, Collection, Product Detail, Cart) did not function as expected, and state preservation could not be verified.")
         await asyncio.sleep(5)
     
     finally:

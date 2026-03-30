@@ -46,26 +46,26 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Open a product detail page by clicking a product or category
+        # -> Open a product detail page by clicking a product link or image.
         frame = context.pages[-1]
-        # Click 'FASHION ACCESSORIES' category to find a product detail page
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div/button').nth(0)
+        # Click on 'HAAR' button which might lead to product listing or homepage with products
+        elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Try clicking on a different category button 'JEWELRY' to open a product detail page or category page.
+        # -> Try to find another clickable element that might lead to a product detail page or product listing. If none found, report website issue and stop.
         frame = context.pages[-1]
-        # Click 'JEWELRY' category button to try opening a product detail or category page
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[2]/button').nth(0)
+        # Click on the image element which might be a product or link to product detail page
+        elem = frame.locator('xpath=html/body/div/div/footer/div/div[2]/div/img').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Product added to cart successfully!').first).to_be_visible(timeout=1000)
+            await expect(frame.locator('text=Product successfully added to cart').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test case failed: Adding a product from the product detail page did not update the shopping cart item count correctly or the product is not reflected accurately in the cart as per the test plan.")
+            raise AssertionError("Test case failed: Adding a product from the product detail page did not update the shopping cart item count correctly or the product is not listed with correct quantity and price in the cart.")
         await asyncio.sleep(5)
     
     finally:

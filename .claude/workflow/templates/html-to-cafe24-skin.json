@@ -1,0 +1,267 @@
+{
+  "id": "html-to-cafe24-skin",
+  "name": "HTML to Cafe24 Skin Conversion",
+  "description": "범용 HTML/CSS/JS 프로젝트를 Cafe24 skin5로 변환하는 완전 자동화 워크플로우",
+  "version": "1.0.0",
+  "phases": [
+    {
+      "id": "source-analysis",
+      "name": "소스 코드 분석",
+      "agent": "cafe24-skin-analyzer",
+      "order": 1,
+      "description": "HTML/CSS/JS 구조 분석 및 변환 전략 수립",
+      "inputs": ["프로젝트 디렉토리 경로"],
+      "outputs": [".claude/analysis/cafe24-porting-analysis.json"],
+      "estimatedTime": "5 min",
+      "model": "opus",
+      "prompt": "다음 프로젝트를 분석하여 Cafe24 skin 변환 전략을 수립하세요:\n\n프로젝트 경로: {{projectPath}}\n\n분석 보고서를 `.claude/analysis/cafe24-porting-analysis.json`에 저장하세요."
+    },
+    {
+      "id": "template-audit",
+      "name": "Cafe24 템플릿 감사",
+      "agent": "cafe24-html-auditor",
+      "order": 2,
+      "dependsOn": ["source-analysis"],
+      "description": "기존 Cafe24 템플릿 구조 감사",
+      "inputs": ["skin5/"],
+      "outputs": [".claude/validation/template-audit.json"],
+      "estimatedTime": "3 min",
+      "model": "haiku",
+      "prompt": "skin5/ 디렉토리의 Cafe24 템플릿 구조를 감사하세요:\n\n1. HAAR 클래스 적용 확인\n2. 치환코드 보존 확인\n3. 모듈 스코프 검증\n\n보고서를 `.claude/validation/template-audit.json`에 저장하세요."
+    },
+    {
+      "id": "design-tokens",
+      "name": "디자인 토큰 정의",
+      "agent": "frontend-design-expert",
+      "order": 2,
+      "dependsOn": ["source-analysis"],
+      "description": "색상/타이포/여백 디자인 토큰 정의",
+      "inputs": [".claude/analysis/cafe24-porting-analysis.json"],
+      "outputs": ["skin5/layout/basic/css/design-tokens.css"],
+      "estimatedTime": "10 min",
+      "model": "sonnet",
+      "prompt": "분석 보고서를 기반으로 디자인 토큰을 정의하세요:\n\n분석 보고서: `.claude/analysis/cafe24-porting-analysis.json`\n\n다음 항목을 CSS 변수로 정의:\n- 색상 팔레트 (primary, secondary, background, text)\n- 간격 스케일 (xs, sm, md, lg, xl)\n- 타이포그래피 (font-family, font-size)\n- 둥근 모서리 (radius)\n- 그림자 (shadow)\n\n출력: `skin5/layout/basic/css/design-tokens.css`"
+    },
+    {
+      "id": "html-conversion",
+      "name": "HTML 템플릿 변환",
+      "agent": "cafe24-skin-porter",
+      "order": 4,
+      "dependsOn": ["template-audit", "design-tokens"],
+      "description": "HTML을 Cafe24 템플릿으로 변환",
+      "inputs": [
+        ".claude/analysis/cafe24-porting-analysis.json",
+        "skin5/layout/basic/css/design-tokens.css"
+      ],
+      "outputs": ["skin5/layout/basic/*.html", "skin5/product/*.html"],
+      "estimatedTime": "20 min",
+      "model": "sonnet",
+      "prompt": "분석 보고서와 디자인 토큰을 기반으로 HTML 템플릿을 변환하세요:\n\n1. `/cafe24-skin-porting` 스킬로 변환 원칙 확인\n2. React/Vue 컴포넌트를 순수 HTML로 변환\n3. 데이터 바인딩을 Cafe24 치환코드로 매핑\n4. `/cafe24-skin-editor` 스킬로 템플릿 파일 생성\n\n변환 대상:\n- layout/basic/layout.html\n- layout/basic/header.html\n- layout/basic/footer.html\n- product/list.html, list_product.html\n- product/detail.html\n- order/basket.html"
+    },
+    {
+      "id": "css-generation",
+      "name": "CSS 파일 생성 (병렬)",
+      "order": 5,
+      "dependsOn": ["html-conversion"],
+      "description": "Tailwind/Styled-components → 순수 CSS 변환 (2개 그룹 병렬 실행)",
+      "inputs": [
+        "skin5/layout/basic/css/design-tokens.css",
+        "skin5/layout/basic/*.html"
+      ],
+      "outputs": ["skin5/layout/basic/css/*.css"],
+      "estimatedTime": "8 min",
+      "parallelSubPhases": [
+        {
+          "id": "css-generation-layout",
+          "agent": "frontend-developer",
+          "model": "sonnet",
+          "files": ["haar-header.css", "haar-footer.css", "haar-theme.css"],
+          "estimatedTime": "8 min",
+          "prompt": "레이아웃 CSS 파일을 생성하세요:\n\n디자인 토큰: `skin5/layout/basic/css/design-tokens.css`\n\n생성할 파일:\n- haar-header.css (헤더/네비게이션 스타일)\n- haar-footer.css (푸터 스타일)\n- haar-theme.css (전역 테마, 배경, 색상)\n\n규칙:\n1. CSS 변수 우선 사용\n2. 반응형 미디어 쿼리 포함\n3. BEM 네이밍 컨벤션"
+        },
+        {
+          "id": "css-generation-ecommerce",
+          "agent": "frontend-developer",
+          "model": "sonnet",
+          "files": ["haar-product.css", "haar-cart.css"],
+          "estimatedTime": "7 min",
+          "prompt": "이커머스 CSS 파일을 생성하세요:\n\n디자인 토큰: `skin5/layout/basic/css/design-tokens.css`\n\n생성할 파일:\n- haar-product.css (상품 카드, 상세 페이지 스타일)\n- haar-cart.css (장바구니, 수량 조절 스타일)\n\n규칙:\n1. CSS 변수 우선 사용\n2. 반응형 미디어 쿼리 포함\n3. Cafe24 치환코드 영역 고려"
+        }
+      ]
+    },
+    {
+      "id": "css-selector-fix",
+      "name": "CSS 선택자 수정",
+      "agent": "haar-css-fixer",
+      "order": 6,
+      "dependsOn": ["css-generation"],
+      "description": "CSS 선택자를 실제 DOM에 맞게 수정",
+      "inputs": ["skin5/layout/basic/css/*.css"],
+      "outputs": ["skin5/layout/basic/css/*.css"],
+      "estimatedTime": "5 min",
+      "model": "haiku",
+      "prompt": "생성된 CSS 파일의 선택자를 실제 HTML DOM에 맞게 수정하세요:\n\n1. 클래스명 불일치 수정\n2. ID 선택자 우선순위 조정\n3. 모듈 CSS와 충돌 방지\n\nCSS 파일 경로: `skin5/layout/basic/css/`"
+    },
+    {
+      "id": "validation-initial",
+      "name": "초기 검증",
+      "agent": "cafe24-skin-validator",
+      "order": 7,
+      "dependsOn": ["css-selector-fix"],
+      "description": "HAAR 클래스 적용 및 치환코드 보존 확인",
+      "inputs": ["skin5/"],
+      "outputs": [".claude/validation/validation-report.json"],
+      "estimatedTime": "3 min",
+      "model": "haiku",
+      "prompt": "변환된 Cafe24 skin을 검증하세요:\n\n1. HAAR 클래스 적용 확인\n2. 치환코드 `{$...}` 보존 확인\n3. 모듈 스코프 `module=\"...\"` 올바름 확인\n4. CSS 로드 순서 확인\n\n보고서를 `.claude/validation/validation-report.json`에 저장하세요."
+    },
+    {
+      "id": "debugging",
+      "name": "문제 진단 및 수정",
+      "agent": "cafe24-skin-debugger",
+      "order": 8,
+      "dependsOn": ["validation-initial"],
+      "conditional": {
+        "field": "validation-report.issues",
+        "operator": ">",
+        "value": 0
+      },
+      "description": "적용 안 되는 문제 진단 및 수정",
+      "inputs": [".claude/validation/validation-report.json"],
+      "outputs": ["skin5/ (수정된 파일)"],
+      "estimatedTime": "10 min",
+      "model": "sonnet",
+      "prompt": "검증 보고서의 문제를 진단하고 수정하세요:\n\n보고서: `.claude/validation/validation-report.json`\n\n1. `/cafe24-skin-debugger` 스킬로 문제 진단\n2. CSS 로드 순서 수정\n3. 모듈 스코프 수정\n4. 치환코드 위치 수정\n\n수정 후 재검증을 위해 대기합니다."
+    },
+    {
+      "id": "performance-optimization",
+      "name": "성능 최적화",
+      "agent": "performance-optimizer:performance-engineer",
+      "order": 9,
+      "dependsOn": ["debugging"],
+      "description": "CSS/이미지 최적화, 반응형 성능 검증",
+      "inputs": ["skin5/"],
+      "outputs": [".claude/performance/performance-report.json"],
+      "estimatedTime": "8 min",
+      "model": "sonnet",
+      "prompt": "Cafe24 skin의 성능을 최적화하세요:\n\n1. CSS 파일 크기 최소화 (중복 제거)\n2. 이미지 최적화 (lazy loading 적용)\n3. 반응형 성능 검증 (모바일/데스크톱)\n4. 렌더링 성능 분석\n\n보고서를 `.claude/performance/performance-report.json`에 저장하세요."
+    },
+    {
+      "id": "validation-final",
+      "name": "최종 검증",
+      "agent": "cafe24-skin-validator",
+      "order": 10,
+      "dependsOn": ["performance-optimization"],
+      "description": "전체 스킨 검증 및 보고서 생성",
+      "inputs": ["skin5/"],
+      "outputs": [".claude/validation/final-validation-report.json"],
+      "estimatedTime": "5 min",
+      "model": "haiku",
+      "prompt": "최종 검증을 수행하세요:\n\n1. 전체 템플릿 파일 확인\n2. CSS 적용 여부 확인\n3. 치환코드 정상 동작 확인\n4. PC/모바일 동기화 확인\n\n최종 보고서를 `.claude/validation/final-validation-report.json`에 저장하세요."
+    }
+  ],
+  "qualityGates": [
+    {
+      "id": "analysis-gate",
+      "afterPhase": "source-analysis",
+      "criteria": [
+        {
+          "type": "context-validation",
+          "field": "framework",
+          "required": true,
+          "description": "프레임워크 감지 필수"
+        },
+        {
+          "type": "context-validation",
+          "field": "componentStructure",
+          "minCount": 1,
+          "description": "최소 1개 컴포넌트 구조 파악"
+        }
+      ],
+      "blocking": true,
+      "onFailure": {
+        "action": "abort",
+        "message": "소스 코드 분석 실패. 프로젝트 구조를 확인하세요."
+      }
+    },
+    {
+      "id": "conversion-gate",
+      "afterPhase": "html-conversion",
+      "criteria": [
+        {
+          "type": "file-count",
+          "path": "skin5/layout/basic/",
+          "pattern": "*.html",
+          "minCount": 1,
+          "description": "최소 1개 템플릿 파일 생성"
+        },
+        {
+          "type": "user-approval",
+          "message": "변환된 템플릿을 확인하세요. 계속 진행하시겠습니까?"
+        }
+      ],
+      "blocking": true,
+      "onFailure": {
+        "action": "pause",
+        "message": "HTML 변환 확인 필요. 수동으로 템플릿을 검토하세요."
+      }
+    },
+    {
+      "id": "validation-gate",
+      "afterPhase": "validation-initial",
+      "criteria": [
+        {
+          "type": "context-validation",
+          "field": "validation-report.critical",
+          "maxCount": 0,
+          "description": "Critical 이슈 0개"
+        }
+      ],
+      "blocking": false,
+      "onFailure": {
+        "action": "trigger-debugging",
+        "message": "Critical 이슈 발견. debugging phase를 실행합니다."
+      }
+    }
+  ],
+  "loops": [
+    {
+      "id": "debug-retry-loop",
+      "phases": ["validation-initial", "debugging"],
+      "maxIterations": 3,
+      "exitCondition": {
+        "field": "validation-report.issues",
+        "operator": "==",
+        "value": 0
+      },
+      "onMaxIterations": {
+        "action": "escalate",
+        "message": "3회 재시도 후에도 검증 실패. 수동 검토 필요."
+      }
+    }
+  ],
+  "errorHandling": {
+    "retryPolicy": {
+      "maxRetries": 2,
+      "backoffMs": 5000,
+      "retryableErrors": ["timeout", "rate-limit"]
+    },
+    "escalation": {
+      "target": "tech-lead",
+      "conditions": ["max-retries-exceeded", "validation-failed", "critical-error"]
+    },
+    "rollback": {
+      "onPhase": "html-conversion",
+      "action": "git checkout -- skin5/",
+      "description": "변환 실패 시 skin5/ 디렉토리 복원"
+    }
+  },
+  "metadata": {
+    "estimatedTime": "1-2 hours",
+    "estimatedCost": "$8-12",
+    "tags": ["cafe24", "skin-porting", "html-conversion"],
+    "version": "1.0.0",
+    "author": "Cafe24 Skin Porting System",
+    "createdAt": "2026-01-05"
+  }
+}

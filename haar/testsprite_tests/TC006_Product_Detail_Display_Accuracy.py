@@ -46,53 +46,19 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Click on COLLECTIONS button to view product collection
+        # -> Select a product from the collection view to open detail page.
         frame = context.pages[-1]
-        # Click COLLECTIONS button to open product collection view
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[3]/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the first product image or name to open its detail page
-        frame = context.pages[-1]
-        # Click on the first product image to open product detail page
-        elem = frame.locator('xpath=html/body/div/div/main/div/div[2]/div/div/img').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click COLLECTIONS button to open product collection view again
-        frame = context.pages[-1]
-        # Click COLLECTIONS button to open product collection view
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[3]/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on the product 'TEXTURED KEY CHAIN' with price ¥99,000 to open its detail page
-        frame = context.pages[-1]
-        # Click on the product image of 'TEXTURED KEY CHAIN' priced ¥99,000 to open product detail page
-        elem = frame.locator('xpath=html/body/div/div/main/div/div[2]/div[6]/div/img').nth(0)
+        # Click on 'HAAR' button which might lead to product collection or homepage refresh.
+        elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
-        await expect(frame.locator('text=HAAR').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=Login').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=Bag 2').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=FASHION ACCESSORIES').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=JEWELRY').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=FASHION JEWELRY').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=AMBUSH CLASSICS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=COLLECTIONS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=WISHLIST').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=MY ACCOUNT').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=TERMS & CONDITIONS').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=PRIVACY POLICY').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=CA SUPPLY CHAIN ACT').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=General').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=Contact').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=KR').first).to_be_visible(timeout=30000)
-        await expect(frame.locator('text=© 2025 HAAR LLC. ALL RIGHTS RESERVED').first).to_be_visible(timeout=30000)
+        try:
+            await expect(frame.locator('text=Complete Product Information Not Found').first).to_be_visible(timeout=1000)
+        except AssertionError:
+            raise AssertionError('Test case failed: Product detail page did not display accurate and complete product information including images, name, price, and description as per the test plan.')
         await asyncio.sleep(5)
     
     finally:

@@ -46,65 +46,39 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Click the login button to navigate to the login view
+        # -> Click on the Login button to navigate to the login view
         frame = context.pages[-1]
-        # Click the Login button to navigate to the login view
+        # Click on the Login button to navigate to the login view
         elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Enter invalid username and password
+        # -> Enter invalid username/email and password
         frame = context.pages[-1]
-        # Enter invalid email in email input field
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/div/input').nth(0)
+        # Enter invalid email in the email input field
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div/section/form/div/input').nth(0)
         await page.wait_for_timeout(3000); await elem.fill('jskjw157@gmail.com')
         
 
         frame = context.pages[-1]
-        # Enter invalid password in password input field
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/div[2]/div/input').nth(0)
+        # Enter invalid password in the password input field
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div/section/form/div[2]/div/input').nth(0)
         await page.wait_for_timeout(3000); await elem.fill('wldnjs12')
         
 
-        # -> Click the login button to submit the login form
+        # -> Submit the login form by clicking the LOGIN button
         frame = context.pages[-1]
         # Click the LOGIN button to submit the login form
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/button[2]').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Navigate back to login view to verify error message behavior on repeated invalid login attempt
-        frame = context.pages[-1]
-        # Click the Login button to navigate back to login view
-        elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Enter invalid username and password again to test error message display
-        frame = context.pages[-1]
-        # Enter invalid email in email input field
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/div/input').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('jskjw157@gmail.com')
-        
-
-        frame = context.pages[-1]
-        # Enter invalid password in password input field
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/div[2]/div/input').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('wldnjs12')
-        
-
-        frame = context.pages[-1]
-        # Click the LOGIN button to submit the login form
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/button[2]').nth(0)
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div/section/form/button[2]').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
         try:
-            await expect(frame.locator('text=Login Successful! Welcome User')).to_be_visible(timeout=3000)
+            await expect(frame.locator('text=Login Successful! Welcome back').first).to_be_visible(timeout=30000)
         except AssertionError:
-            raise AssertionError("Test failed: The login view did not handle invalid user credentials gracefully. Expected an error message indicating invalid credentials, but found none. The test plan requires verifying that invalid login attempts show appropriate error messages and prevent successful login.")
+            raise AssertionError('Test case failed: The login view did not handle invalid user credentials gracefully. Expected an error message indicating invalid credentials, but found a success message instead.')
         await asyncio.sleep(5)
     
     finally:

@@ -46,95 +46,62 @@ async def run_test():
                 pass
         
         # Interact with the page elements to simulate user flow
-        # -> Click on the Login button to navigate to login view
+        # -> Click the login button to navigate to login view
         frame = context.pages[-1]
-        # Click on the Login button to navigate to login view
+        # Click the Login button to navigate to login view
         elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Input email and password, then click the login button
+        # -> Input email and password, then click login button
         frame = context.pages[-1]
         # Input email address
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/div/input').nth(0)
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div/section/form/div/input').nth(0)
         await page.wait_for_timeout(3000); await elem.fill('jskjw157@gmail.com')
         
 
         frame = context.pages[-1]
         # Input password
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/div[2]/div/input').nth(0)
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div/section/form/div[2]/div/input').nth(0)
         await page.wait_for_timeout(3000); await elem.fill('wldnjs12')
         
 
         frame = context.pages[-1]
-        # Click the LOGIN button to submit the login form
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/button[2]').nth(0)
+        # Click the login button to submit credentials
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div/section/form/button[2]').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Click on 'MY ACCOUNT' button to access account page
-        frame = context.pages[-1]
-        # Click on MY ACCOUNT button to access account page
-        elem = frame.locator('xpath=html/body/div/div/div[4]/div[2]/nav/div[4]/button[2]').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
+        # -> Refresh the page to verify login state persistence
+        await page.goto('http://localhost:3000/', timeout=10000)
+        await asyncio.sleep(3)
         
 
-        # -> Refresh the page to verify if login state persists
+        # -> Attempt to navigate to the account page to verify if login state persists behind the scenes
         frame = context.pages[-1]
-        # Click on HAAR® logo to reload homepage
-        elem = frame.locator('xpath=html/body/div/div/header/div[2]/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on Login button to verify logged out state and prepare for logout verification
-        frame = context.pages[-1]
-        # Click on Login button to verify logged out state and prepare for logout verification
+        # Click the Login button to check if user is redirected to login or account page
         elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
-        # -> Check if there is a logout button or link to click to confirm logout functionality
-        await page.mouse.wheel(0, await page.evaluate('() => window.innerHeight'))
-        
-
+        # -> Log out and verify user is redirected or logged out state is shown
         frame = context.pages[-1]
-        # Click on MY ACCOUNT button to check if logout option is available
-        elem = frame.locator('xpath=html/body/div/div/div/div[2]/nav/div[4]/button[2]').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Click on Login button to attempt login again or verify logged out state
-        frame = context.pages[-1]
-        # Click on Login button to navigate to login form
-        elem = frame.locator('xpath=html/body/div/div/header/div[3]/div/button').nth(0)
-        await page.wait_for_timeout(3000); await elem.click(timeout=5000)
-        
-
-        # -> Input email and password, then click the LOGIN button to attempt login again
-        frame = context.pages[-1]
-        # Input email address
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/div/input').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('jskjw157@gmail.com')
-        
-
-        frame = context.pages[-1]
-        # Input password
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/div[2]/div/input').nth(0)
-        await page.wait_for_timeout(3000); await elem.fill('wldnjs12')
-        
-
-        frame = context.pages[-1]
-        # Click the LOGIN button to submit the login form
-        elem = frame.locator('xpath=html/body/div/div/main/div/section/div/button[2]').nth(0)
+        # Click the Logout button to log out the user
+        elem = frame.locator('xpath=html/body/div/div/main/div/div/div/div[2]/aside/ul/li[7]').nth(0)
         await page.wait_for_timeout(3000); await elem.click(timeout=5000)
         
 
         # --> Assertions to verify final state
         frame = context.pages[-1]
-        try:
-            await expect(frame.locator('text=Login Successful! Welcome back').first).to_be_visible(timeout=1000)
-        except AssertionError:
-            raise AssertionError("Test case failed: The test plan execution failed because the user could not log in successfully, access the account page, or maintain login state across page reloads.")
+        await expect(frame.locator('text=MY ACCOUNT').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=RETURNING CUSTOMER').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=EMAIL*').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=PASSWORD*').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=LOGIN').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=CREATE AN ACCOUNT').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=Make purchases easier and faster').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=Access to exclusive offers').first).to_be_visible(timeout=30000)
+        await expect(frame.locator('text=MY ACCOUNT').first).to_be_visible(timeout=30000)
         await asyncio.sleep(5)
     
     finally:

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HAAR Account</title>
+    <link rel="stylesheet" href="/web/upload/haar/fonts.css" />
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/layout.css" />
+    <link rel="stylesheet" href="../css/account.css" />
+  </head>
+  <body class="page-account">
+    <div class="page-shell">
+      <!-- PARTIAL: ../partials/header-light.html -->
+      <header class="site-header is-light">
+        <div class="site-header__left">
+          <button class="menu-trigger" type="button" aria-label="Open menu" aria-controls="menu-overlay" aria-expanded="false">
+            <span></span>
+            <span></span>
+          </button>
+          <button class="icon-button" type="button" aria-label="Search">
+            <svg class="icon">
+              <use href="/web/upload/haar/icons/icons.svg#icon-search"></use>
+            </svg>
+          </button>
+        </div>
+      
+        <div class="site-header__center">
+          <a class="site-logo" href="index.html">HAAR&reg;</a>
+        </div>
+      
+        <div class="site-header__right site-header__right--icons">
+          <a class="icon-button" href="account.html" aria-label="Account">
+            <svg class="icon">
+              <use href="/web/upload/haar/icons/icons.svg#icon-user"></use>
+            </svg>
+          </a>
+          <a class="icon-button" href="wishlist.html" aria-label="Wishlist">
+            <svg class="icon">
+              <use href="/web/upload/haar/icons/icons.svg#icon-heart"></use>
+            </svg>
+          </a>
+          <a class="icon-button bag-button" href="cart.html" aria-label="Bag">
+            <svg class="icon">
+              <use href="/web/upload/haar/icons/icons.svg#icon-bag"></use>
+            </svg>
+            <span class="bag-count">2</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- PARTIAL: ../partials/menu-overlay.html -->
+      <nav class="menu-overlay" id="menu-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="menu-top">
+          <div class="menu-left">
+            <button class="icon-button" type="button" aria-label="Close menu">
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-close"></use>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" aria-label="Search">
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-search"></use>
+              </svg>
+            </button>
+          </div>
+          <div class="menu-center">
+            <a class="menu-logo" href="index.html" data-menu-close>HAAR&reg;</a>
+          </div>
+          <div class="menu-right">
+            <a class="icon-button" href="account.html" aria-label="Account" data-menu-close>
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-user"></use>
+              </svg>
+            </a>
+            <a class="icon-button" href="wishlist.html" aria-label="Wishlist" data-menu-close>
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-heart"></use>
+              </svg>
+            </a>
+            <a class="icon-button" href="cart.html" aria-label="Bag" data-menu-close>
+              <svg class="icon">
+                <use href="/web/upload/haar/icons/icons.svg#icon-bag"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      
+        <div class="menu-body">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <a class="menu-button" href="collection.html" data-menu-close>
+                <svg class="icon icon-muted">
+                  <use href="/web/upload/haar/icons/icons.svg#icon-chevron-down"></use>
+                </svg>
+                FASHION ACCESSORIES
+              </a>
+            </li>
+            <li class="menu-item is-open">
+              <a class="menu-button" href="collection.html" data-menu-close>
+                <svg class="icon">
+                  <use href="/web/upload/haar/icons/icons.svg#icon-chevron-up"></use>
+                </svg>
+                JEWELRY
+              </a>
+              <div class="menu-sublist">
+                <a class="menu-subitem" href="collection.html" data-menu-close>FASHION JEWELRY</a>
+                <a class="menu-subitem" href="collection.html" data-menu-close>AMBUSH CLASSICS</a>
+              </div>
+            </li>
+            <li class="menu-item">
+              <a class="menu-button" href="collection.html" data-menu-close>
+                <svg class="icon icon-muted">
+                  <use href="/web/upload/haar/icons/icons.svg#icon-chevron-down"></use>
+                </svg>
+                COLLECTIONS
+              </a>
+            </li>
+          </ul>
+      
+          <div class="menu-secondary">
+            <a class="menu-secondary-link" href="wishlist.html" data-menu-close>WISHLIST</a>
+            <a class="menu-secondary-link" href="account.html" data-menu-close>MY ACCOUNT</a>
+          </div>
+        </div>
+      </nav>
+
+      <main class="account-main">
+        <div class="account-header" data-reveal data-reveal-delay="0">
+          <h2>MY ACCOUNT</h2>
+          <div class="barcode"></div>
+          <span class="member-id">MEMBER ID 123456</span>
+        </div>
+
+        <div class="account-columns" data-reveal data-reveal-delay="120">
+          <section class="account-panel">
+            <h3>RETURNING CUSTOMER</h3>
+            <form class="account-form">
+              <label>
+                <span>EMAIL*</span>
+                <input type="email" placeholder="Email address" />
+              </label>
+              <label>
+                <span>PASSWORD*</span>
+                <div class="password-field">
+                  <input type="password" placeholder="Password" />
+                  <button type="button">SHOW</button>
+                </div>
+              </label>
+              <button class="text-link" type="button">Did you forget your password?</button>
+              <button class="primary-button" type="button">LOGIN</button>
+            </form>
+          </section>
+
+          <section class="account-panel">
+            <h3>CREATE AN ACCOUNT</h3>
+            <p>
+              Create an account to make purchases easier and faster, and in addition enjoy privileged access to exclusive
+              offers!
+            </p>
+            <button class="primary-button outline" type="button">REGISTER</button>
+          </section>
+        </div>
+      </main>
+
+      <!-- PARTIAL: ../partials/footer-light.html -->
+      <footer class="site-footer is-light">
+        <div class="site-footer__top">
+          <div class="site-footer__links">
+            <button class="footer-link" type="button">TERMS &amp; CONDITIONS</button>
+            <button class="footer-link" type="button">LEGAL</button>
+            <button class="footer-link" type="button">PRIVACY POLICY</button>
+            <button class="footer-link" type="button">COOKIE</button>
+            <button class="footer-link" type="button">FAQS</button>
+          </div>
+          <div class="site-footer__meta">
+            <span class="footer-copy">HAAR &copy; 2025</span>
+            <button class="footer-link" type="button">ABOUT US</button>
+            <button class="footer-link" type="button">COLLECTION</button>
+            <button class="footer-link" type="button">NEWS</button>
+            <button class="footer-link" type="button">CONTACT US</button>
+            <button class="footer-link" type="button">STORE LOCATOR</button>
+            <div class="footer-social">
+              <button class="footer-link" type="button">INSTAGRAM</button>
+              <button class="footer-link" type="button">X</button>
+              <button class="footer-link" type="button">SPOTIFY</button>
+              <button class="footer-link" type="button">LINE</button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+      <script src="../js/ui.js"></script>
+  </body>
+</html>

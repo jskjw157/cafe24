@@ -10,7 +10,8 @@
 		</div><!-- //top_banner_close -->
 	</div><!-- //top_banner_box_inner -->
 </div>
-<header id="header" class="layout5" data-ez-layout="layout5" data-ez="contents-1kbhajm-1">
+<!--@css(/layout/basic/css/haar-header.css)-->
+<header id="header" class="layout5 haar-header" data-ez-layout="layout5" data-ez="contents-1kbhajm-1">
 	<ez-prop data-version="1.0.0">
 		<ez-var data-prop="layout" data-namespace="ez.layout.header.layout" data-type="array">
 			<ez-item data-id="layout3" data-name="1단 기본형"></ez-item>
@@ -66,8 +67,16 @@
 		</div><!-- //toparea -->
 
 		<div class="top_nav_box" id="top_nav_box">
-			<div class="top_logo" module="Layout_LogoTop"><a href="/"><img src="{$logo}" alt="{$mall_name}"></a></div><!-- //top_logo -->
-			<div class="top_nav"><a href="javascript:;" class="eNavFold"><i aria-hidden="true" class="icon icoNav"></i></a></div>
+			<!-- Left: Menu Toggle -->
+			<div class="top_nav"><a href="javascript:;" class="eNavFold"><i aria-hidden="true" class="icon icoNav"></i>메뉴</a></div>
+
+			<!-- Center: Logo -->
+			<div class="top_logo" module="Layout_LogoTop">
+				<a href="/">
+					<img src="{$logo}" alt="{$mall_name}" style="display:none;">
+					<span class="haar-logo-text">HAAR®</span>
+				</a>
+			</div><!-- //top_logo -->
 
 			<div data-ez-module="menu-main/1" data-ez-mode="manual">
         <div class="xans-element- xans-layout xans-layout-category top_category">

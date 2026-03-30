@@ -1,19 +1,11 @@
 {
   "mcpServers": {
-    "github-fetcher": {
-      "type": "stdio",
+    "playwright-test": {
       "command": "npx",
       "args": [
-        "-y",
-        "github-fetcher-mcp",
-        "--repoIdentifier",
-        "facebook/react/main"
-      ],
-      "env": {}
-    },
-    "docfork": {
-      "type": "http",
-      "url": "https://mcp.docfork.com/mcp"
+        "playwright",
+        "run-test-mcp-server"
+      ]
     }
   }
 }
